@@ -12,6 +12,7 @@ import { StatsSection } from '@/components/sections/StatsSection';
 import { TechStackSection } from '@/components/sections/TechStackSection';
 import { TeamModal } from '@/components/sections/TeamModal';
 import { NeuralLinkModal } from '@/components/sections/NeuralLinkModal';
+import { TinyRobotCrew } from '@/components/sections/TinyRobotCrew';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 export default function HomePage() {
@@ -29,7 +30,7 @@ export default function HomePage() {
 
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 3500);
+    }, 4500);
 
     return () => clearTimeout(timer);
   }, []);
@@ -99,6 +100,9 @@ export default function HomePage() {
         isOpen={neuralLinkModalOpen}
         onClose={() => setNeuralLinkModalOpen(false)}
       />
+
+      {/* INTERACTIVE TINY ROBOT CREW */}
+      <TinyRobotCrew />
 
     </div>
   );

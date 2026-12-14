@@ -189,61 +189,65 @@ div[class*="rounded"] {
 
 /* =========================================================================
    LIGHT MODE THEME ENGINE
-   Exact 5-color reference palette:
-   - Pale Yellow:        #FFF4B8
-   - Warm Pastel Yellow: #FFE4A3
-   - Light Sky Blue:     #C7E5FF
-   - Soft Blue:          #A7CFFF
-   - Warm Off-White:     #FDFAF4
-   - High Contrast Text: #05131D / #1E3A5F / #0D2B3E
+   Exact 4-color Blush Pink & Burgundy palette:
+   - Soft Warm Off-White: #FFF9F2 (Primary background)
+   - Warm Sand / Blush:   #F3E6D5 (Secondary backgrounds, cards & sections)
+   - Blush Rose Accent:    #D45060 (Primary accent, buttons, highlights & borders)
+   - Deep Burgundy:       #800020 (Headings, important text, icons & accents)
    ========================================================================= */
 
 /* 1. Base Document & Body */
 html.light,
 html.light body {
-  background-color: #FDFAF4 !important;
-  color: #05131D !important;
+  background-color: #FFF9F2 !important;
+  color: #800020 !important;
 }
 
 html.light ::selection {
-  background: #A7CFFF !important;
-  color: #05131D !important;
+  background: #D45060 !important;
+  color: #FFF9F2 !important;
 }
 
 html.light ::-webkit-scrollbar-track {
-  background: #FDFAF4 !important;
+  background: #FFF9F2 !important;
 }
 
 html.light ::-webkit-scrollbar-thumb {
-  background: #A7CFFF !important;
+  background: #F3E6D5 !important;
   border-radius: 4px;
 }
 
 html.light ::-webkit-scrollbar-thumb:hover {
-  background: #85B8FF !important;
+  background: #D45060 !important;
 }
 
 /* 2. Global Cyber Classes mapped to Light Mode Palette */
 html.light .bg-cyber-bg,
-html.light [class*="bg-cyber-bg"] {
-  background-color: #FDFAF4 !important;
+html.light [class*="bg-cyber-bg"],
+html.light [class*="bg-\[\#03071E\]"],
+html.light [class*="bg-\[\#05131D\]"],
+html.light [class*="bg-\[\#041019\]"],
+html.light [class*="bg-\[\#071824\]"],
+html.light [class*="bg-\[\#040e16\]"] {
+  background-color: #FFF9F2 !important;
 }
 
 html.light .bg-cyber-card,
 html.light [class*="bg-cyber-card"] {
-  background-color: rgba(199, 229, 255, 0.72) !important;
-  border-color: #A7CFFF !important;
+  background-color: rgba(243, 230, 213, 0.88) !important;
+  border-color: rgba(212, 80, 96, 0.35) !important;
+  box-shadow: 0 10px 30px -10px rgba(128, 0, 32, 0.08) !important;
 }
 
 html.light .bg-cyber-surface,
 html.light [class*="bg-cyber-surface"] {
-  background-color: rgba(255, 244, 184, 0.7) !important;
-  border-color: rgba(167, 207, 255, 0.6) !important;
+  background-color: rgba(243, 230, 213, 0.78) !important;
+  border-color: rgba(212, 80, 96, 0.3) !important;
 }
 
 html.light .border-cyber-border,
 html.light [class*="border-cyber-border"] {
-  border-color: #A7CFFF !important;
+  border-color: rgba(212, 80, 96, 0.35) !important;
 }
 
 /* 3. Global Typography in Light Mode */
@@ -253,147 +257,174 @@ html.light h3,
 html.light h4,
 html.light h5,
 html.light h6 {
-  color: #05131D !important;
+  color: #800020 !important;
 }
 
 html.light p,
 html.light .text-slate-300,
 html.light .text-slate-400 {
-  color: #1E3A5F !important;
+  color: rgba(128, 0, 32, 0.86) !important;
 }
 
-html.light .text-white {
-  color: #05131D !important;
-}
-
+html.light .text-white,
+html.light .text-slate-100,
 html.light .text-slate-200 {
-  color: #05131D !important;
+  color: #800020 !important;
 }
 
 html.light .text-slate-500 {
-  color: #475569 !important;
+  color: rgba(128, 0, 32, 0.68) !important;
 }
 
 html.light .text-humorphic-orange,
-html.light .text-\[\#97D7FF\] {
-  color: #086288 !important;
+html.light .text-humorphic-gold,
+html.light .text-\[\#97D7FF\],
+html.light .text-\[\#FFEFC4\],
+html.light .text-\[\#85A9BE\],
+html.light .text-\[\#4D8DBA\],
+html.light .text-emerald-400 {
+  color: #D45060 !important;
 }
 
-html.light .text-humorphic-gold,
-html.light .text-\[\#FFEFC4\] {
-  color: #B45309 !important;
+html.light .bg-\[\#97D7FF\],
+html.light .bg-\[\#FFEFC4\],
+html.light .bg-humorphic-orange,
+html.light .bg-emerald-400 {
+  background-color: #D45060 !important;
 }
 
 /* 4. Navbar in Light Mode */
 html.light header {
-  background-color: rgba(253, 250, 244, 0.94) !important;
-  border-bottom-color: rgba(167, 207, 255, 0.8) !important;
-  box-shadow: 0 4px 20px -2px rgba(167, 207, 255, 0.35) !important;
+  background-color: rgba(255, 249, 242, 0.94) !important;
+  border-bottom-color: rgba(212, 80, 96, 0.28) !important;
+  box-shadow: 0 4px 20px -2px rgba(128, 0, 32, 0.08) !important;
 }
 
 html.light header .font-display {
-  color: #05131D !important;
+  color: #800020 !important;
 }
 
 html.light header .text-\[\#85A9BE\] {
-  color: #1E3A5F !important;
+  color: #D45060 !important;
 }
 
 html.light header nav a {
-  color: #1E3A5F !important;
+  color: #800020 !important;
 }
 
 html.light header nav a:hover,
 html.light header nav a[class*="text-\[\#97D7FF\]"] {
-  color: #086288 !important;
+  color: #D45060 !important;
+}
+
+html.light header nav a span[class*="bg-gradient-to-r"] {
+  background: linear-gradient(90deg, #F3E6D5, #D45060, #800020) !important;
+  box-shadow: 0 0 10px rgba(212, 80, 96, 0.5) !important;
 }
 
 html.light header .rounded-lg.bg-cyber-card {
-  background-color: #C7E5FF !important;
-  border-color: #A7CFFF !important;
+  background-color: #F3E6D5 !important;
+  border-color: rgba(212, 80, 96, 0.45) !important;
 }
 
 /* 5. Hero Section in Light Mode */
 html.light section:first-of-type {
-  background: linear-gradient(180deg, #FFF4B8 0%, #FDFAF4 100%) !important;
+  background: linear-gradient(180deg, #F3E6D5 0%, #FFF9F2 100%) !important;
 }
 
 html.light .hero-text-glow {
-  text-shadow: none !important;
+  text-shadow: 0 2px 16px rgba(212, 80, 96, 0.18) !important;
 }
 
 html.light .hero-sub-scrim {
-  background: rgba(253, 250, 244, 0.88) !important;
-  border-color: rgba(167, 207, 255, 0.6) !important;
-  box-shadow: 0 4px 20px -2px rgba(167, 207, 255, 0.25) !important;
+  background: rgba(255, 249, 242, 0.9) !important;
+  border-color: rgba(212, 80, 96, 0.35) !important;
+  box-shadow: 0 6px 24px -4px rgba(128, 0, 32, 0.1) !important;
 }
 
 html.light .hero-sub-scrim p {
-  color: #05131D !important;
+  color: #800020 !important;
   text-shadow: none !important;
 }
 
 html.light .hero-robot-chamber {
-  background: radial-gradient(ellipse 65% 72% at 50% 50%, rgba(5, 19, 29, 0.88) 0%, rgba(5, 19, 29, 0.62) 48%, rgba(199, 229, 255, 0.25) 75%, transparent 100%);
+  background: radial-gradient(ellipse 65% 72% at 50% 50%, rgba(128, 0, 32, 0.85) 0%, rgba(212, 80, 96, 0.35) 55%, rgba(243, 230, 213, 0.2) 78%, transparent 100%);
   border-radius: 9999px;
-  filter: drop-shadow(0 0 35px rgba(167, 207, 255, 0.45));
+  filter: drop-shadow(0 0 32px rgba(212, 80, 96, 0.25));
 }
 
 /* 6. Section Specific Alternating Backgrounds */
 html.light #features {
-  background-color: #FDFAF4 !important;
+  background-color: #FFF9F2 !important;
 }
 
 html.light #anatomy {
-  background: linear-gradient(180deg, #FDFAF4 0%, #FFF4B8 40%, #FDFAF4 100%) !important;
+  background: linear-gradient(180deg, #FFF9F2 0%, #F3E6D5 45%, #FFF9F2 100%) !important;
 }
 
 html.light #challenges {
-  background-color: #FDFAF4 !important;
+  background-color: #FFF9F2 !important;
 }
 
-html.light #challenges > div > div.rounded-2xl {
-  background-color: #FFE4A3 !important;
-  border-color: #A7CFFF !important;
+html.light #challenges > div > div.rounded-2xl,
+html.light #challenges [data-scroll-card="true"] {
+  background-color: #F3E6D5 !important;
+  border-color: rgba(212, 80, 96, 0.35) !important;
+}
+
+html.light #challenges [data-scroll-card="true"] h4 {
+  color: #800020 !important;
 }
 
 html.light #journey {
-  background: linear-gradient(180deg, #FDFAF4 0%, #FFF4B8 100%) !important;
+  background: linear-gradient(180deg, #FFF9F2 0%, #F3E6D5 100%) !important;
 }
 
 html.light #our-work {
-  background-color: #FDFAF4 !important;
+  background-color: #FFF9F2 !important;
 }
 
 html.light #stats {
-  background: linear-gradient(180deg, #FFE4A3 0%, #FDFAF4 100%) !important;
+  background: linear-gradient(180deg, #F3E6D5 0%, #FFF9F2 100%) !important;
 }
 
 html.light #tech-stack {
-  background-color: #FFE4A3 !important;
+  background-color: #F3E6D5 !important;
 }
 
 /* 7. Buttons in Light Mode */
 html.light button.bg-gradient-to-r,
-html.light button[class*="from-\[#086288\]"] {
-  background: linear-gradient(135deg, #A7CFFF 0%, #C7E5FF 100%) !important;
-  color: #05131D !important;
-  border-color: #85B8FF !important;
-  box-shadow: 0 4px 15px rgba(167, 207, 255, 0.5) !important;
+html.light button[class*="from-\[#086288\]"],
+html.light a button[class*="from-\[#086288\]"] {
+  background: linear-gradient(135deg, #D45060 0%, #800020 100%) !important;
+  color: #FFF9F2 !important;
+  border-color: #D45060 !important;
+  box-shadow: 0 6px 20px rgba(212, 80, 96, 0.32) !important;
   font-weight: 700 !important;
 }
 
-html.light button[class*="bg-cyber-card\/90"] {
-  background-color: #FFE4A3 !important;
-  color: #05131D !important;
-  border-color: #F4AC06 !important;
-  font-weight: 700 !important;
+html.light button.bg-gradient-to-r span,
+html.light button[class*="from-\[#086288\]"] span {
+  color: #FFF9F2 !important;
 }
 
+html.light button[class*="bg-cyber-card\/90"],
+html.light button[class*="bg-cyber-card"],
 html.light button[class*="border-cyber-border"] {
-  background-color: rgba(253, 250, 244, 0.85) !important;
-  border-color: #A7CFFF !important;
-  color: #05131D !important;
+  background-color: #F3E6D5 !important;
+  color: #800020 !important;
+  border-color: rgba(212, 80, 96, 0.45) !important;
+  font-weight: 700 !important;
+}
+
+html.light button[class*="bg-\[#086288\]"] {
+  background-color: #D45060 !important;
+  color: #FFF9F2 !important;
+  border-color: #800020 !important;
+}
+
+html.light button[class*="bg-\[#086288\]"] span {
+  color: #FFF9F2 !important;
 }
 
 /* 8. Badges & Glows in Light Mode */
@@ -401,208 +432,1084 @@ html.light .shadow-glow,
 html.light .shadow-glow-sky,
 html.light .shadow-glow-steel,
 html.light .shadow-glow-cream {
-  box-shadow: 0 0 20px -3px rgba(167, 207, 255, 0.55) !important;
+  box-shadow: 0 4px 20px -2px rgba(212, 80, 96, 0.25) !important;
 }
 
 html.light [class*="rounded-full"][class*="border"] {
-  border-color: #A7CFFF !important;
+  border-color: rgba(212, 80, 96, 0.42) !important;
 }
 
 /* 9. Team Members Tab Scoped Light Mode */
 html.light .team-members-tab-theme {
-  --tm-navy: #FDFAF4;
-  --tm-wine: #FFE4A3;
-  --tm-orange: #086288;
-  --tm-amber: #B45309;
-  --tm-gold: #05131D;
+  --tm-navy: #FFF9F2;
+  --tm-wine: #F3E6D5;
+  --tm-orange: #D45060;
+  --tm-amber: #D45060;
+  --tm-gold: #800020;
 }
 
-html.light .team-members-tab-theme .bg-gradient-to-b {
-  background: #C7E5FF !important;
-  border-color: #A7CFFF !important;
-}
-
+html.light .team-members-tab-theme .bg-gradient-to-b,
 html.light .team-members-tab-theme .tm-card-glow,
 html.light .team-members-tab-theme .tm-card-lead-glow {
-  background-color: #C7E5FF !important;
-  border-color: #A7CFFF !important;
-  box-shadow: 0 4px 20px -2px rgba(167, 207, 255, 0.4) !important;
+  background: linear-gradient(180deg, #F3E6D5 0%, #FFF9F2 100%) !important;
+  border-color: rgba(212, 80, 96, 0.35) !important;
+  box-shadow: 0 6px 24px -4px rgba(128, 0, 32, 0.1) !important;
 }
 
 html.light .team-members-tab-theme .tm-card-glow:hover,
 html.light .team-members-tab-theme .tm-card-lead-glow:hover {
-  box-shadow: 0 8px 28px -4px rgba(167, 207, 255, 0.6) !important;
-  border-color: #85B8FF !important;
+  box-shadow: 0 10px 28px -4px rgba(212, 80, 96, 0.28) !important;
+  border-color: #D45060 !important;
 }
 
 html.light .team-members-tab-theme h4,
 html.light .team-members-tab-theme h3 {
-  color: #05131D !important;
+  color: #800020 !important;
 }
 
 html.light .team-members-tab-theme .text-slate-300,
 html.light .team-members-tab-theme .text-slate-400 {
-  color: #1E3A5F !important;
+  color: rgba(128, 0, 32, 0.85) !important;
 }
 
 /* 10. Modals in Light Mode */
 html.light [role="dialog"] {
-  background-color: #FDFAF4 !important;
-  border-color: #A7CFFF !important;
-  color: #05131D !important;
-  box-shadow: 0 25px 60px -15px rgba(5, 19, 29, 0.25) !important;
+  background-color: #FFF9F2 !important;
+  border-color: #D45060 !important;
+  color: #800020 !important;
+  box-shadow: 0 25px 60px -15px rgba(128, 0, 32, 0.25) !important;
 }
 
 html.light [role="dialog"] h2,
 html.light [role="dialog"] h3,
 html.light [role="dialog"] h4,
 html.light [role="dialog"] h5 {
-  color: #05131D !important;
+  color: #800020 !important;
 }
 
 html.light [role="dialog"] p,
 html.light [role="dialog"] span {
-  color: #1E3A5F !important;
+  color: #800020 !important;
 }
 
 html.light [role="dialog"] [class*="bg-cyber-bg"],
 html.light [role="dialog"] [class*="bg-cyber-card"] {
-  background-color: #C7E5FF !important;
-  border-color: #A7CFFF !important;
+  background-color: #F3E6D5 !important;
+  border-color: rgba(212, 80, 96, 0.35) !important;
 }
 
 html.light [role="dialog"] button {
-  color: #05131D !important;
+  color: #800020 !important;
 }
 
-/* 11a. Footer in Dark Mode (#393A3F background with high-contrast bright text & icons) */
+/* 11a. Footer in Dark Mode (#202734 / #36415A / #B7D894 / #E0F8C7) */
 html.dark footer,
 .dark footer,
 [data-theme="dark"] footer {
-  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(8, 98, 136, 0.22), transparent 70%), linear-gradient(180deg, #092233 0%, #05131D 100%) !important;
-  box-shadow: inset 0 1px 0 0 rgba(151, 215, 255, 0.15) !important;
-  color: #ffffff !important;
-  border-top-color: #1C4E6D !important;
+  background: linear-gradient(180deg, #36415A 0%, #202734 100%) !important;
+  box-shadow: inset 0 1px 0 0 rgba(183, 216, 148, 0.25) !important;
+  color: #E0F8C7 !important;
+  border-top-color: rgba(183, 216, 148, 0.35) !important;
 }
 
 html.dark footer h3 {
-  color: #FFFFFF !important;
+  color: #E0F8C7 !important;
 }
 
 html.dark footer .footer-heading-dot {
-  background-color: #97D7FF !important;
-  box-shadow: 0 0 8px rgba(151, 215, 255, 0.8) !important;
+  background-color: #B7D894 !important;
+  box-shadow: 0 0 8px rgba(183, 216, 148, 0.8) !important;
 }
 
 html.dark footer a.footer-nav-link {
-  color: #E2E8F0 !important;
+  color: #E0F8C7 !important;
 }
 
 html.dark footer a.footer-nav-link:hover {
-  color: #97D7FF !important;
+  color: #B7D894 !important;
 }
 
 html.dark footer .footer-divider {
-  border-color: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(183, 216, 148, 0.25) !important;
 }
 
 html.dark footer .footer-social-icon {
-  background-color: rgba(13, 43, 62, 0.65) !important;
+  background-color: #36415A !important;
   backdrop-filter: blur(8px) !important;
-  border-color: rgba(151, 215, 255, 0.25) !important;
+  border-color: rgba(183, 216, 148, 0.35) !important;
 }
 
 html.dark footer .footer-social-icon:hover {
-  background-color: rgba(20, 61, 87, 0.9) !important;
-  border-color: #97D7FF !important;
-  box-shadow: 0 0 16px rgba(151, 215, 255, 0.35) !important;
+  background-color: #202734 !important;
+  border-color: #B7D894 !important;
+  box-shadow: 0 0 16px rgba(183, 216, 148, 0.4) !important;
 }
 
 html.dark footer .footer-copyright {
-  color: #CBD5E1 !important;
+  color: #B7D894 !important;
 }
 
-/* 11b. Footer in Light Mode (Preserved exactly as is) */
+/* =========================================================================
+   DARK MODE THEME ENGINE (Strictly Scoped to html.dark)
+   Exact 4-Color Palette:
+   - #202734 : Primary dark background
+   - #36415A : Secondary backgrounds, cards, sections & containers
+   - #B7D894 : Primary accent, buttons, highlights, borders & interactive elements
+   - #E0F8C7 : Light text, headings, icons & highlighted content
+   ========================================================================= */
+html.dark,
+html.dark body {
+  --robot-bg: #202734;
+  --robot-surface: #36415A;
+  --robot-accent: #B7D894;
+  --robot-highlight: #E0F8C7;
+  background-color: #202734 !important;
+  color: #E0F8C7 !important;
+}
+
+html.light {
+  --robot-bg: #FFF9F2;
+  --robot-surface: #F3E6D5;
+  --robot-accent: #D45060;
+  --robot-highlight: #800020;
+}
+
+html.dark ::selection {
+  background: #B7D894 !important;
+  color: #202734 !important;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #202734 !important;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #36415A !important;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #B7D894 !important;
+}
+
+/* Dark Mode Surfaces & Cards */
+html.dark .bg-cyber-bg,
+html.dark [class*="bg-cyber-bg"],
+html.dark [class*="bg-\[\#03071E\]"],
+html.dark [class*="bg-\[\#05131D\]"],
+html.dark [class*="bg-\[\#041019\]"],
+html.dark [class*="bg-\[\#071824\]"],
+html.dark [class*="bg-\[\#040e16\]"] {
+  background-color: #202734 !important;
+}
+
+html.dark .bg-cyber-surface,
+html.dark [class*="bg-cyber-surface"],
+html.dark .bg-cyber-card,
+html.dark [class*="bg-cyber-card"] {
+  background-color: rgba(54, 65, 90, 0.88) !important;
+  border-color: rgba(183, 216, 148, 0.35) !important;
+}
+
+html.dark .border-cyber-border,
+html.dark [class*="border-cyber-border"] {
+  border-color: rgba(183, 216, 148, 0.35) !important;
+}
+
+/* Dark Mode Typography & Icons */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6 {
+  color: #E0F8C7 !important;
+}
+
+html.dark p,
+html.dark .text-white,
+html.dark .text-slate-100,
+html.dark .text-slate-200,
+html.dark .text-slate-300 {
+  color: #E0F8C7 !important;
+}
+
+html.dark .text-slate-400,
+html.dark .text-slate-500 {
+  color: rgba(224, 248, 199, 0.78) !important;
+}
+
+html.dark .text-humorphic-orange,
+html.dark .text-humorphic-gold,
+html.dark .text-\[\#97D7FF\],
+html.dark .text-\[\#FFEFC4\],
+html.dark .text-\[\#85A9BE\],
+html.dark .text-\[\#4D8DBA\],
+html.dark .text-emerald-400 {
+  color: #B7D894 !important;
+}
+
+html.dark .bg-\[\#97D7FF\],
+html.dark .bg-\[\#FFEFC4\],
+html.dark .bg-humorphic-orange,
+html.dark .bg-emerald-400 {
+  background-color: #B7D894 !important;
+}
+
+/* Dark Mode Navbar */
+html.dark header {
+  background-color: rgba(32, 39, 52, 0.92) !important;
+  border-bottom-color: rgba(183, 216, 148, 0.3) !important;
+  box-shadow: 0 4px 24px -4px rgba(32, 39, 52, 0.8) !important;
+}
+
+html.dark header nav a {
+  color: #E0F8C7 !important;
+}
+
+html.dark header nav a:hover,
+html.dark header nav a[class*="text-[#97D7FF]"] {
+  color: #B7D894 !important;
+  text-shadow: 0 0 10px rgba(183, 216, 148, 0.45) !important;
+}
+
+html.dark header nav a span[class*="bg-gradient-to-r"] {
+  background: linear-gradient(90deg, #36415A, #B7D894, #E0F8C7) !important;
+  box-shadow: 0 0 10px rgba(183, 216, 148, 0.65) !important;
+}
+
+/* Dark Mode Hero & Sections */
+html.dark section:first-of-type {
+  background: linear-gradient(180deg, #202734 0%, #36415A 55%, #202734 100%) !important;
+}
+
+html.dark .hero-text-glow {
+  text-shadow: 0 0 36px rgba(183, 216, 148, 0.45), 0 4px 18px rgba(32, 39, 52, 0.95) !important;
+}
+
+html.dark .hero-sub-scrim {
+  background: rgba(54, 65, 90, 0.72) !important;
+  border-color: rgba(183, 216, 148, 0.35) !important;
+}
+
+html.dark #features,
+html.dark #challenges,
+html.dark #our-work {
+  background-color: #202734 !important;
+}
+
+html.dark #anatomy,
+html.dark #journey,
+html.dark #stats,
+html.dark #tech-stack {
+  background: linear-gradient(180deg, #202734 0%, #36415A 50%, #202734 100%) !important;
+}
+
+html.dark #challenges [data-scroll-card="true"] {
+  background-color: rgba(54, 65, 90, 0.9) !important;
+  border-color: rgba(183, 216, 148, 0.4) !important;
+}
+
+html.dark #challenges [data-scroll-card="true"] h4 {
+  color: #B7D894 !important;
+}
+
+/* Dark Mode Buttons */
+html.dark button.bg-gradient-to-r,
+html.dark button[class*="from-[#086288]"],
+html.dark a button[class*="from-[#086288]"] {
+  background: linear-gradient(135deg, #B7D894 0%, #E0F8C7 100%) !important;
+  color: #202734 !important;
+  border-color: #B7D894 !important;
+  box-shadow: 0 0 22px rgba(183, 216, 148, 0.42) !important;
+  font-weight: 700 !important;
+}
+
+html.dark button.bg-gradient-to-r span,
+html.dark button[class*="from-[#086288]"] span {
+  color: #202734 !important;
+}
+
+html.dark button[class*="bg-cyber-card"],
+html.dark button[class*="border-cyber-border"] {
+  background-color: #36415A !important;
+  color: #E0F8C7 !important;
+  border-color: rgba(183, 216, 148, 0.45) !important;
+}
+
+html.dark button[class*="bg-[#086288]"] {
+  background-color: #B7D894 !important;
+  color: #202734 !important;
+  border-color: #E0F8C7 !important;
+}
+
+html.dark button[class*="bg-[#086288]"] span {
+  color: #202734 !important;
+}
+
+/* Dark Mode Glows, Badges, Inputs & Modals */
+html.dark .shadow-glow,
+html.dark .shadow-glow-sky,
+html.dark .shadow-glow-steel,
+html.dark .shadow-glow-cream {
+  box-shadow: 0 0 24px -4px rgba(183, 216, 148, 0.45) !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #202734 !important;
+  border-color: rgba(183, 216, 148, 0.4) !important;
+  color: #E0F8C7 !important;
+}
+
+html.dark [role="dialog"] {
+  background-color: #202734 !important;
+  border-color: #B7D894 !important;
+  color: #E0F8C7 !important;
+  box-shadow: 0 25px 60px -15px rgba(32, 39, 52, 0.9), 0 0 40px rgba(183, 216, 148, 0.25) !important;
+}
+
+/* Team Members Tab Scoped Dark Mode */
+html.dark .team-members-tab-theme {
+  --tm-navy: #202734;
+  --tm-wine: #36415A;
+  --tm-orange: #B7D894;
+  --tm-amber: #B7D894;
+  --tm-gold: #E0F8C7;
+}
+
+html.dark .team-members-tab-theme .bg-gradient-to-b,
+html.dark .team-members-tab-theme .tm-card-glow,
+html.dark .team-members-tab-theme .tm-card-lead-glow {
+  background: linear-gradient(180deg, #36415A 0%, #202734 100%) !important;
+  border-color: rgba(183, 216, 148, 0.35) !important;
+  box-shadow: 0 6px 24px -4px rgba(32, 39, 52, 0.85), 0 0 18px rgba(183, 216, 148, 0.14) !important;
+}
+
+/* Dark Mode Robot & Cursor Accents */
+html.dark .robot-touch-pulse {
+  border-color: #B7D894 !important;
+  box-shadow: 0 0 14px rgba(183, 216, 148, 0.7) !important;
+}
+
+html.dark .robot-cursor-hand.is-hovering {
+  filter: drop-shadow(0 0 10px rgba(183, 216, 148, 0.75)) !important;
+}
+
+html.dark .robot-cursor-hand.is-clicking {
+  filter: drop-shadow(0 0 14px rgba(224, 248, 199, 0.9)) !important;
+}
+
+html.dark .robot-cursor-ripple {
+  border-color: #B7D894 !important;
+}
+
+html.dark .robot-cursor-ripple.is-hovering {
+  border-color: #E0F8C7 !important;
+}
+
+html.dark .scroll-highlight-glow {
+  text-shadow: 0 0 16px rgba(183, 216, 148, 0.45) !important;
+}
+
+/* 11b. Footer in Light Mode (Blush Pink & Burgundy) */
 html.light footer {
-  background-color: #FDFAF4 !important;
-  border-top-color: #A7CFFF !important;
+  background: linear-gradient(180deg, #FFF9F2 0%, #F3E6D5 100%) !important;
+  border-top-color: rgba(212, 80, 96, 0.35) !important;
 }
 
 html.light footer h3 {
-  color: #05131D !important;
+  color: #800020 !important;
 }
 
 html.light footer .footer-heading-dot {
-  background-color: #086288 !important;
-  box-shadow: none !important;
+  background-color: #D45060 !important;
+  box-shadow: 0 0 8px rgba(212, 80, 96, 0.45) !important;
 }
 
 html.light footer a.footer-nav-link {
-  color: #1E3A5F !important;
+  color: #800020 !important;
 }
 
 html.light footer a.footer-nav-link:hover {
-  color: #086288 !important;
+  color: #D45060 !important;
 }
 
 html.light footer .footer-divider {
-  border-color: #A7CFFF !important;
+  border-color: rgba(212, 80, 96, 0.28) !important;
 }
 
 html.light footer .footer-social-icon {
-  background-color: rgba(255, 255, 255, 0.85) !important;
-  border-color: #A7CFFF !important;
+  background-color: #FFF9F2 !important;
+  border-color: rgba(212, 80, 96, 0.35) !important;
 }
 
 html.light footer .footer-social-icon:hover {
-  background-color: #FFFFFF !important;
-  border-color: #086288 !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+  background-color: #F3E6D5 !important;
+  border-color: #D45060 !important;
+  box-shadow: 0 4px 16px rgba(212, 80, 96, 0.25) !important;
 }
 
 html.light footer .footer-copyright {
-  color: #64748B !important;
+  color: #800020 !important;
 }
 
 /* 12. App Pages (Models, Dashboard, Login, Register) */
-html.light input {
-  background-color: #FDFAF4 !important;
-  border-color: #A7CFFF !important;
-  color: #05131D !important;
+html.light input,
+html.light select,
+html.light textarea {
+  background-color: #FFF9F2 !important;
+  border-color: rgba(212, 80, 96, 0.4) !important;
+  color: #800020 !important;
 }
 
-html.light input::placeholder {
-  color: #64748B !important;
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: rgba(128, 0, 32, 0.55) !important;
 }
 
 /* 13. About Us Page in Light Mode */
 html.light .about-us-page {
-  background-color: #FDFAF4 !important;
+  background-color: #FFF9F2 !important;
 }
 
 html.light .about-us-card {
-  background-color: #C7E5FF !important;
-  border-color: #A7CFFF !important;
-  box-shadow: 0 10px 30px -10px rgba(167, 207, 255, 0.5) !important;
+  background-color: #F3E6D5 !important;
+  border-color: rgba(212, 80, 96, 0.35) !important;
+  box-shadow: 0 10px 30px -10px rgba(128, 0, 32, 0.12) !important;
 }
 
 html.light .about-us-feature-box {
-  background-color: #FDFAF4 !important;
-  border-color: #A7CFFF !important;
+  background-color: #FFF9F2 !important;
+  border-color: rgba(212, 80, 96, 0.3) !important;
 }
 
 html.light .about-us-tagline {
-  background: linear-gradient(135deg, #FFE4A3 0%, #FFF4B8 100%) !important;
-  border-color: #FFE4A3 !important;
-  box-shadow: 0 4px 20px -2px rgba(255, 228, 163, 0.6) !important;
+  background: linear-gradient(135deg, #F3E6D5 0%, #FFF9F2 100%) !important;
+  border-color: rgba(212, 80, 96, 0.45) !important;
+  box-shadow: 0 4px 20px -2px rgba(212, 80, 96, 0.18) !important;
 }
 
 html.light .about-us-tagline blockquote {
-  color: #05131D !important;
+  color: #800020 !important;
 }
 
 html.light .about-us-tagline div {
-  color: #086288 !important;
+  color: #D45060 !important;
 }
+
+/* 14. Light Mode Robot, Cursor & Scroll Highlight Accents */
+html.light .robot-touch-pulse {
+  border-color: #D45060 !important;
+  box-shadow: 0 0 14px rgba(212, 80, 96, 0.55) !important;
+}
+
+html.light .robot-cursor-hand.is-hovering {
+  filter: drop-shadow(0 0 10px rgba(212, 80, 96, 0.55)) !important;
+}
+
+html.light .robot-cursor-hand.is-clicking {
+  filter: drop-shadow(0 0 14px rgba(128, 0, 32, 0.7)) !important;
+}
+
+html.light .robot-cursor-ripple {
+  border-color: #D45060 !important;
+}
+
+html.light .robot-cursor-ripple.is-hovering {
+  border-color: #800020 !important;
+}
+
+html.light .scroll-highlight-glow {
+  text-shadow: 0 0 14px rgba(212, 80, 96, 0.25) !important;
+}
+
+/* =========================================================================
+   CUSTOM ANIMATED ROBOT HAND CURSOR
+   Active only on fine-pointer desktop devices (touch devices keep native)
+   ========================================================================= */
+html.has-robot-cursor,
+html.has-robot-cursor * {
+  cursor: none !important;
+}
+
+.robot-cursor-hand {
+  transform: translate3d(-5px, -4px, 0) scale(1);
+  transform-origin: 6px 5px;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+  will-change: transform;
+}
+
+.robot-cursor-hand.is-hovering {
+  transform: translate3d(-5px, -4px, 0) scale(1.12) rotate(-6deg);
+  filter: drop-shadow(0 0 10px rgba(151, 215, 255, 0.7));
+}
+
+.robot-cursor-hand.is-clicking {
+  transform: translate3d(-5px, -4px, 0) scale(0.88) rotate(-12deg);
+  filter: drop-shadow(0 0 14px rgba(255, 239, 196, 0.85));
+}
+
+.robot-cursor-hand.is-hovering.is-clicking {
+  transform: translate3d(-5px, -4px, 0) scale(0.94) rotate(-14deg);
+}
+
+.robot-cursor-ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 9999px;
+  border: 1.5px solid #97D7FF;
+  opacity: 0;
+  transform: scale(0.35);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease, border-color 180ms ease;
+  will-change: transform, opacity;
+}
+
+.robot-cursor-ripple.is-hovering {
+  border-color: #FFEFC4;
+}
+
+.robot-cursor-ripple.is-clicking {
+  opacity: 0.9;
+  transform: scale(1.35);
+}
+
+/* =========================================================================
+   ANIMATED ANIME/CARTOON HERO ROBOT
+   GPU-accelerated keyframes using transform & opacity only
+   ========================================================================= */
+@keyframes animeRobotPatrol {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-28px, -2px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(-44px, 0px, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(-14px, -2px, 0) rotate(2deg);
+  }
+}
+
+@keyframes animeRobotPatrolMobile {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(-16px, 0px, 0);
+  }
+}
+
+@keyframes animeRobotWelcome {
+  0% {
+    opacity: 0;
+    transform: translate3d(48px, 44px, 0) scale(0.68) rotate(8deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(-6px, -16px, 0) scale(1.06) rotate(-4deg);
+  }
+  78% {
+    transform: translate3d(3px, 4px, 0) scale(0.97) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes animeRobotFloat {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0px, -12px, 0);
+  }
+}
+
+@keyframes animeRobotExcitedBounce {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  25% {
+    transform: translate3d(0px, -18px, 0) scale(1.06) rotate(-4deg);
+  }
+  55% {
+    transform: translate3d(0px, 2px, 0) scale(0.96) rotate(4deg);
+  }
+  80% {
+    transform: translate3d(0px, -10px, 0) scale(1.03);
+  }
+}
+
+@keyframes animeRobotBodySway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes animeRobotHeadLook {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0px, 0px, 0);
+  }
+  20% {
+    transform: rotate(-4deg) translate3d(-2px, -1px, 0);
+  }
+  45% {
+    transform: rotate(3.5deg) translate3d(2px, 0px, 0);
+  }
+  70% {
+    transform: rotate(-2deg) translate3d(-1px, 1px, 0);
+  }
+}
+
+@keyframes animeRobotFaceScan {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  25% {
+    transform: translate3d(-3px, -1px, 0);
+  }
+  55% {
+    transform: translate3d(3.5px, 0px, 0);
+  }
+  80% {
+    transform: translate3d(0px, 1px, 0);
+  }
+}
+
+@keyframes animeRobotBlink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 94% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes animeRobotWaveArm {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes animeRobotWaveHand {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes animeRobotLeftArm {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes animeRobotThrusterPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scaleY(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.16);
+  }
+}
+
+@keyframes animeRobotShadowPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateX(-50%) scaleX(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: translateX(-50%) scaleX(0.8);
+  }
+}
+
+.anime-robot-patrol {
+  animation: animeRobotPatrolMobile 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .anime-robot-patrol {
+    animation: animeRobotPatrol 10s ease-in-out infinite;
+  }
+}
+
+.anime-robot-patrol.is-welcoming {
+  animation: none;
+}
+
+.anime-robot-float {
+  animation: animeRobotFloat 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anime-robot-float.is-welcoming {
+  animation: animeRobotWelcome 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anime-robot-float.is-excited {
+  animation: animeRobotExcitedBounce 0.75s ease-in-out 2;
+}
+
+.anime-robot-body {
+  transform-origin: 90px 125px;
+  animation: animeRobotBodySway 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anime-robot-head {
+  transform-origin: 90px 92px;
+  animation: animeRobotHeadLook 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anime-robot-face {
+  animation: animeRobotFaceScan 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anime-robot-eye-left {
+  transform-origin: 72px 60px;
+  animation: animeRobotBlink 4.8s ease-in-out infinite;
+}
+
+.anime-robot-eye-right {
+  transform-origin: 108px 60px;
+  animation: animeRobotBlink 4.8s ease-in-out infinite;
+}
+
+.anime-robot-wave-arm {
+  transform-origin: 128px 112px;
+  animation: animeRobotWaveArm 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anime-robot-float.is-welcoming .anime-robot-wave-arm,
+.anime-robot-float.is-excited .anime-robot-wave-arm {
+  animation: animeRobotWaveArm 0.7s ease-in-out infinite;
+}
+
+.anime-robot-wave-hand {
+  transform-origin: 142px 64px;
+  animation: animeRobotWaveHand 1.1s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anime-robot-float.is-welcoming .anime-robot-wave-hand,
+.anime-robot-float.is-excited .anime-robot-wave-hand {
+  animation: animeRobotWaveHand 0.4s ease-in-out infinite;
+}
+
+.anime-robot-left-arm {
+  transform-origin: 52px 112px;
+  animation: animeRobotLeftArm 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anime-robot-thruster {
+  transform-origin: 90px 164px;
+  animation: animeRobotThrusterPulse 1.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anime-robot-shadow {
+  animation: animeRobotShadowPulse 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anime-robot-core {
+  animation: pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.anime-robot-aura {
+  animation: pulse 3.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* =========================================================================
+   MOBILE / TOUCH CYBERNETIC TAP PULSE
+   ========================================================================= */
+@keyframes robotTouchPulse {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.85);
+  }
+}
+
+.robot-touch-pulse {
+  position: fixed;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 2px solid #97D7FF;
+  box-shadow: 0 0 14px rgba(151, 215, 255, 0.7);
+  animation: robotTouchPulse 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* =========================================================================
+   TINY ROBOTS: WELCOME INTRO & ROAMING CREW ANIMATIONS
+   ========================================================================= */
+@keyframes introEnterLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-110px, 24px, 0) scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(12px, -10px, 0) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+}
+
+@keyframes introEnterRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(110px, 24px, 0) scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(-12px, -14px, 0) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+}
+
+@keyframes introEnterTop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40px, -90px, 0) rotate(-12deg) scale(0.7);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(6px, 8px, 0) rotate(4deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes introEnterTopRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(60px, -90px, 0) rotate(12deg) scale(0.7);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(-6px, 8px, 0) rotate(-4deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes miniArmWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-24deg);
+  }
+}
+
+@keyframes miniLegStepL {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(0px, -4px, 0) rotate(10deg);
+  }
+}
+
+@keyframes miniLegStepR {
+  0%, 100% {
+    transform: translate3d(0px, -4px, 0) rotate(10deg);
+  }
+  50% {
+    transform: translate3d(0px, 0px, 0) rotate(-6deg);
+  }
+}
+
+@keyframes miniRobotBob {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0px, -6px, 0);
+  }
+}
+
+@keyframes miniRobotWalkBounce {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0px, -4px, 0) rotate(2deg);
+  }
+}
+
+.intro-robot-enter-left {
+  animation: introEnterLeft 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-robot-enter-right {
+  animation: introEnterRight 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-robot-enter-top {
+  animation: introEnterTop 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-robot-enter-topright {
+  animation: introEnterTopRight 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mini-robot-arm-wave {
+  transform-origin: 76px 65px;
+  animation: miniArmWave 0.65s ease-in-out infinite;
+}
+
+.mini-robot-leg-l {
+  transform-origin: 39px 88px;
+  animation: miniLegStepL 0.55s ease-in-out infinite;
+}
+
+.mini-robot-leg-r {
+  transform-origin: 60px 88px;
+  animation: miniLegStepR 0.55s ease-in-out infinite;
+}
+
+.mini-robot-head {
+  transform-origin: 50px 56px;
+  animation: animeRobotHeadLook 5.5s ease-in-out infinite;
+}
+
+.mini-robot-eye {
+  transform-origin: 50px 35px;
+  animation: animeRobotBlink 4.2s ease-in-out infinite;
+}
+
+.tiny-robot-bob {
+  animation: miniRobotBob 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.tiny-robot-walk-bounce {
+  animation: miniRobotWalkBounce 0.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Interactive Section Headings & Highlighted Words */
+section h2 {
+  transition: text-shadow 260ms ease, transform 260ms ease;
+}
+
+section h2:hover {
+  text-shadow: 0 0 24px rgba(151, 215, 255, 0.35);
+}
+
+@keyframes scrollHighlightGlow {
+  0%, 100% {
+    text-shadow: 0 0 12px rgba(151, 215, 255, 0.35);
+  }
+  50% {
+    text-shadow: 0 0 24px rgba(151, 215, 255, 0.7), 0 0 10px rgba(255, 239, 196, 0.45);
+  }
+}
+
+.scroll-highlight-glow {
+  animation: scrollHighlightGlow 3.2s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly while keeping full scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect prefers-reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  .robot-cursor-hand,
+  .robot-cursor-ripple,
+  section h2 {
+    transition: none !important;
+  }
+
+  .anime-robot-patrol,
+  .anime-robot-float,
+  .anime-robot-float.is-welcoming,
+  .anime-robot-float.is-excited,
+  .anime-robot-body,
+  .anime-robot-head,
+  .anime-robot-face,
+  .anime-robot-eye-left,
+  .anime-robot-eye-right,
+  .anime-robot-wave-arm,
+  .anime-robot-wave-hand,
+  .anime-robot-left-arm,
+  .anime-robot-thruster,
+  .anime-robot-shadow,
+  .anime-robot-core,
+  .anime-robot-aura,
+  .intro-robot-enter-left,
+  .intro-robot-enter-right,
+  .intro-robot-enter-top,
+  .intro-robot-enter-topright,
+  .mini-robot-arm-wave,
+  .mini-robot-leg-l,
+  .mini-robot-leg-r,
+  .mini-robot-head,
+  .mini-robot-eye,
+  .tiny-robot-bob,
+  .tiny-robot-walk-bounce,
+  .robot-touch-pulse,
+  .scroll-highlight-glow {
+    animation: none !important;
+  }
+}
+
 
 

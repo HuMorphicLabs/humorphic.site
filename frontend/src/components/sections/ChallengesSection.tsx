@@ -70,7 +70,7 @@ export function ChallengesSection() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               
               {/* Box 1: The Challenge */}
-              <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-6 space-y-3">
+              <div data-scroll-card="true" className="rounded-xl border border-red-500/30 bg-red-950/20 p-6 space-y-3">
                 <div className="flex items-center gap-2.5 text-red-400">
                   <AlertTriangle className="h-5 w-5" />
                   <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-red-300">
@@ -83,7 +83,7 @@ export function ChallengesSection() {
               </div>
 
               {/* Box 2: Why It Is Difficult */}
-              <div className="rounded-xl border border-amber-500/30 bg-amber-950/20 p-6 space-y-3">
+              <div data-scroll-card="true" className="rounded-xl border border-amber-500/30 bg-amber-950/20 p-6 space-y-3">
                 <div className="flex items-center gap-2.5 text-amber-400">
                   <HelpCircle className="h-5 w-5" />
                   <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
@@ -96,7 +96,7 @@ export function ChallengesSection() {
               </div>
 
               {/* Box 3: Humorphic Solution */}
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-6 space-y-3">
+              <div data-scroll-card="true" className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-6 space-y-3">
                 <div className="flex items-center gap-2.5 text-emerald-400">
                   <CheckCircle2 className="h-5 w-5" />
                   <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
