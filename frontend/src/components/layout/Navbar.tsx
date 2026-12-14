@@ -17,7 +17,7 @@ export const Navbar = () => {
   const { user, isAuthenticated, logout } = useAuth();
 
   useEffect(() => {
-    if (pathname !== '/') {
+    if (pathname !== '/humorphic') {
       setActiveSection('');
       return;
     }
@@ -29,7 +29,7 @@ export const Navbar = () => {
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= scrollPos) {
-          current = `/#${id}`;
+          current = `/humorphic#${id}`;
         }
       }
       setActiveSection(current);
@@ -41,12 +41,12 @@ export const Navbar = () => {
   }, [pathname]);
 
   const navLinks = [
-    { name: 'FEATURES', href: '/#features' },
-    { name: 'ANATOMY', href: '/#anatomy' },
-    { name: 'CHALLENGES', href: '/#challenges' },
-    { name: 'JOURNEY', href: '/#journey' },
-    { name: 'OUR WORK', href: '/#our-work' },
-    { name: 'STATS', href: '/#stats' },
+    { name: 'FEATURES', href: '/humorphic#features' },
+    { name: 'ANATOMY', href: '/humorphic#anatomy' },
+    { name: 'CHALLENGES', href: '/humorphic#challenges' },
+    { name: 'JOURNEY', href: '/humorphic#journey' },
+    { name: 'OUR WORK', href: '/humorphic#our-work' },
+    { name: 'STATS', href: '/humorphic#stats' },
     { name: '3D MODELS', href: '/models' },
     { name: 'DASHBOARD', href: '/dashboard' },
   ];
@@ -73,9 +73,9 @@ export const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-5">
+          <nav className="hidden xl:flex items-center gap-3">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href || (pathname === '/' && activeSection === link.href);
+              const isActive = pathname === link.href || (pathname === '/humorphic' && activeSection === link.href);
               return (
                 <Link
                   key={link.name}
@@ -96,7 +96,7 @@ export const Navbar = () => {
           </nav>
 
           {/* Status Pill & Auth Actions & Theme Switcher */}
-          <div className="hidden sm:flex items-center gap-3 lg:gap-4">
+          <div className="hidden xl:flex items-center gap-3">
             <Badge variant="active" pulse>
               {SITE_CONFIG.status}
             </Badge>
@@ -144,7 +144,7 @@ export const Navbar = () => {
           </div>
 
           {/* Mobile Right Bar: Theme Toggle + Mobile Menu Button */}
-          <div className="flex sm:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2">
             <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -160,7 +160,7 @@ export const Navbar = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-cyber-border bg-cyber-bg/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-4">
+        <div className="xl:hidden border-b border-cyber-border bg-cyber-bg/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-4">
           <div className="flex justify-between items-center pb-2 border-b border-white/10">
             <Badge variant="active" pulse>
               {SITE_CONFIG.status}

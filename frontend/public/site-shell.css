@@ -1,0 +1,73 @@
+@font-face { font-family: "Instrument Sans"; src: url("https://fonts.gstatic.com/s/instrumentsans/v4/pximypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr-yp2JGEJOH9npST3-QfwmS0v3_7Y.woff2"); font-display: swap; font-style: normal; font-weight: 500 }
+@font-face { font-family: "Instrument Sans"; src: url("https://fonts.gstatic.com/s/instrumentsans/v4/pximypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr-yp2JGEJOH9npSQi_gfwmS0v3_7Y.woff2"); font-display: swap; font-style: normal; font-weight: 700 }
+@font-face { font-family: "Instrument Sans"; src: url("https://fonts.gstatic.com/s/instrumentsans/v4/pxigypc9vsFDm051Uf6KVwgkfoSbSnNPooZAN0lInHGpCWNE27lgU-XJojENugixkywN2u7YUwU.woff2"); font-display: swap; font-style: italic; font-weight: 700 }
+@font-face { font-family: "Instrument Sans"; src: url("https://fonts.gstatic.com/s/instrumentsans/v4/pxigypc9vsFDm051Uf6KVwgkfoSbSnNPooZAN0lInHGpCWNE27lgU-XJojENut22kywN2u7YUwU.woff2"); font-display: swap; font-style: italic; font-weight: 500 }
+@font-face { font-family: "Instrument Sans"; src: url("https://fonts.gstatic.com/s/instrumentsans/v4/pximypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr-yp2JGEJOH9npSQb_gfwmS0v3_7Y.woff2"); font-display: swap; font-style: normal; font-weight: 600 }
+@font-face { font-family: "Instrument Sans"; src: url("https://fonts.gstatic.com/s/instrumentsans/v4/pxigypc9vsFDm051Uf6KVwgkfoSbSnNPooZAN0lInHGpCWNE27lgU-XJojENujGxkywN2u7YUwU.woff2"); font-display: swap; font-style: italic; font-weight: 600 }
+@font-face { font-family: "Instrument Sans"; src: url("https://fonts.gstatic.com/s/instrumentsans/v4/pximypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr-yp2JGEJOH9npSTF-QfwmS0v3_7Y.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
+@font-face { font-family: "Instrument Sans"; src: url("https://fonts.gstatic.com/s/instrumentsans/v4/pxigypc9vsFDm051Uf6KVwgkfoSbSnNPooZAN0lInHGpCWNE27lgU-XJojENuu-2kywN2u7YUwU.woff2"); font-display: swap; font-style: italic; font-weight: 400 }
+body {
+  --hp-ink:#252632;
+  --hp-bg:repeating-linear-gradient(45deg,transparent 0 4px,#b291ed24 4px 5px),
+    radial-gradient(ellipse at 38% 38%,#ffe6ef,transparent 52%),
+    radial-gradient(ellipse at 76% 62%,#efe5ff,transparent 52%),#faf9ff;
+  background:var(--hp-bg) fixed;
+}
+lab-navigation,lab-footer {display:block;color:var(--hp-ink);font:500 16px/1.4 "Instrument Sans",Arial,sans-serif}
+lab-navigation *,lab-footer * {box-sizing:border-box}
+lab-navigation {position:sticky;top:0;z-index:80;min-height:84px;padding:16px 5%;pointer-events:none}
+lab-navigation nav,lab-footer footer {max-width:1152px;margin:auto;pointer-events:auto}
+lab-navigation nav {
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  gap:18px;padding:8px 14px 8px 20px;border:1px solid #fff;border-radius:48px;
+  background:#ffffffed;backdrop-filter:blur(15px);box-shadow:0 4px 22px #4f218911;
+  animation:hp-enter .55s ease-out;
+}
+lab-navigation a,lab-footer a,.lab-intro a,.hp-action {color:inherit;text-decoration:none;transition:color .2s,transform .25s}
+lab-navigation a:hover,lab-footer a:hover,.lab-intro a:hover,.hp-action:hover {color:#8723ae;transform:translateY(-2px)}
+.hp-brand,.hp-links,lab-footer a {display:flex;align-items:center;gap:8px}
+.hp-brand {white-space:nowrap;letter-spacing:-.04em;font-size:21px;font-weight:700}
+.hp-brand img {width:44px;height:44px;object-fit:contain}
+.hp-links {gap:clamp(16px,2vw,36px)}
+.hp-action,.lab-intro nav a {display:inline-flex;align-items:center;justify-content:center;border-radius:40px;padding:10px 20px;background:#fffaff;box-shadow:inset 0 0 10px #c188ff45,0 3px 6px #7d39da24;border:1px solid #e9d8ff;font-weight:600}
+lab-navigation button {display:none;cursor:pointer;border:0;background:none;padding:10px}
+lab-navigation button span {display:block;width:20px;height:2px;margin:5px;background:#242234}
+#hp-menu {position:absolute;top:calc(100% + 8px);right:0;width:min(340px,90vw);max-height:75dvh;overflow:auto;background:white;padding:14px;border-radius:24px;box-shadow:0 16px 50px #60259a24;animation:hp-enter .25s ease-out}
+#hp-menu a {display:block;padding:9px 16px;border-radius:14px}
+#hp-menu a:hover {background:#f4efff}
+#hp-menu hr {border:0;border-top:1px solid #eee}
+lab-footer {padding:68px 5% 26px;background:var(--hp-bg)}
+lab-footer footer {display:grid;grid-template-columns:2fr repeat(3,1fr);gap:36px;padding:44px;background:#ffffffdf;border-radius:32px;box-shadow:0 6px 22px #64239612}
+lab-footer footer a {width:fit-content;margin:10px 0;justify-content:flex-start!important}
+lab-footer strong {font-size:19px;letter-spacing:-.03em}
+lab-footer p {margin:10px 0 24px;color:#5a516b}
+lab-footer small {grid-column:1/-1;border-top:1px solid #ece6fa;padding-top:20px}
+@keyframes hp-enter {from{opacity:0;transform:translateY(16px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:1000px){
+  .hp-links {display:none}
+  lab-navigation button {display:block}
+  lab-navigation .hp-action {margin-left:auto}
+  lab-footer footer {grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1001px){#hp-menu{display:none}}
+@media(max-width:620px){
+  lab-navigation {padding:12px 4%;min-height:76px}
+  lab-navigation .hp-action {display:none}
+  lab-navigation nav {padding:5px 10px;gap:4px}
+  .hp-brand {font-size:18px;gap:4px}
+  .hp-brand img {width:38px;height:38px}
+  lab-footer footer {padding:22px;gap:22px 10px;font-size:14px}
+  lab-footer footer>div:first-child {grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){lab-navigation nav,#hp-menu {animation:none}}
+
+/* Let the continuous page background show through the lab sections. */
+.lab-shell .lab-content section[id] {background:transparent!important}
+.lab-content :is(#stats,#our-work) > .absolute.pointer-events-none {display:none}
+.lab-shell .lab-content section button:is([class*="bg-[#086288"],[class*="bg-cyber-primary"],.bg-humorphic-orange,[class*="shadow-[0_0_"]) {
+  background:#eee2ff!important;
+  color:#54187a!important;
+  box-shadow:inset 0 0 0 1px #d3aff7,0 3px 10px #a36bdd24!important;
+}
+.lab-shell .lab-content section button:is([class*="bg-[#086288"],[class*="bg-cyber-primary"]) * {color:inherit}
+

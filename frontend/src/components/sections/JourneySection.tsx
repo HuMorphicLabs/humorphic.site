@@ -29,11 +29,9 @@ export function JourneySection() {
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3 reveal-fade-up">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-humorphic-orange tracking-wider">
             <span className="h-1.5 w-1.5 rounded-full bg-humorphic-orange animate-pulse" />
-            04 // CHRONOLOGICAL MILESTONES // [ROADMAP]
+            Journey
           </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">
-            OUR <span className="text-humorphic-orange">DEVELOPMENT</span> JOURNEY
-          </h2>
+          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">From sketch to standing robot</h2>
           <p className="text-sm sm:text-base text-slate-300">
             From initial mathematical theory and kinematic simulation to fully articulated physical humanoid prototype.
           </p>

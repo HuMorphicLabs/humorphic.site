@@ -24,6 +24,8 @@ const nextConfig = {
   },
   async rewrites() {
     return [
+      // Serve the standalone template outside the app's shared navbar and CSS.
+      { source: "/", destination: "/gradia/index.html" },
       {
         source: "/api/:path*",
         destination: "http://127.0.0.1:8000/api/:path*",

@@ -114,11 +114,9 @@ export function FeaturesSection() {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3 reveal-fade-up">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-humorphic-orange tracking-wider">
             <span className="h-1.5 w-1.5 rounded-full bg-humorphic-orange animate-pulse" />
-            01 // SUBSYSTEM CAPABILITIES // [FULL_MATRIX]
+            Features
           </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">
-            ROBOTIC <span className="text-humorphic-orange">FEATURE</span> ARCHITECTURE
-          </h2>
+          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">What our robot can do</h2>
           <p className="text-sm sm:text-base text-slate-300">
             Advanced cybernetic subsystems engineered for physical intelligence, biomorphic motion, and real-time environment interaction.
           </p>

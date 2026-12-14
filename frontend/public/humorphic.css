@@ -1,0 +1,64 @@
+@import url("/lab-icons.css");
+.framer-ou80b5-container {display:none!important}
+section[data-framer-name="Hero"] .framer-17kmxhz-container,
+section[data-framer-name="Hero"] [data-framer-name="Pink"],
+section[data-framer-name="Hero"] [data-framer-name="Label"] {
+  height:auto!important;width:max-content!important;max-width:none!important;overflow:visible!important
+}
+section[data-framer-name="Hero"] [data-framer-name="Pink"] {padding:10px 20px!important}
+section[data-framer-name="Hero"] [data-framer-name="Pink"] svg {display:none}
+section[data-framer-name="Hero"] [data-framer-name="Label"] p {
+  white-space:pre-line!important;text-align:center!important;line-height:1.4!important;font-size:15px!important
+}
+[data-framer-name="Logos"] .svgContainer svg { display:none }
+[data-framer-name="Logos"] .svgContainer { display:grid; place-items:center; font:bold 17px sans-serif; color:#302837 }
+img[src*="jVoseex8"] { visibility:hidden }
+[data-framer-name="Logos"] [data-framer-name="Flowboard"] .svgContainer::after { content:"Vision" }
+[data-framer-name="Logos"] [data-framer-name="Agentify"] .svgContainer::after { content:"Motion" }
+[data-framer-name="Logos"] [data-framer-name="TodoFusion"] .svgContainer::after { content:"Control" }
+[data-framer-name="Logos"] [data-framer-name="Identify"] .svgContainer::after { content:"Robotics" }
+[data-framer-name="Logos"] [data-framer-name="Codify"] .svgContainer::after { content:"Sensors" }
+[data-framer-name="Logos"] [data-framer-name="Nexus AI"] .svgContainer::after { content:"AI" }
+[data-framer-name="Logos"] [data-framer-name="Landify"] .svgContainer::after { content:"Telemetry" }
+[data-framer-name="Logos"] [data-framer-name="Flexify"] .svgContainer::after { content:"CAD" }
+
+.__framer-badge, #__framer-badge-container {display:none!important}
+[data-framer-name="Logos"] .svgContainer,footer a[href*="#"],footer a[href*=".com"] {
+  display:flex!important;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
+}
+footer a[href*=".com"] > svg,footer a[href*=".com"] [data-framer-component-type="SVG"] {display:none}
+footer a:hover::before {transform:translateY(-2px)}
+#pricing [data-framer-name="Header"] {position:relative;overflow:visible}
+#pricing [data-framer-name="Header"]::before,#pricing [data-framer-name="Header"]::after {
+  content:"";position:absolute;top:0;left:0;width:clamp(48px,8vw,104px);aspect-ratio:1;
+  background:url("/gradia/BRzEQ7WwS3yelo8v0KOTXFPZGo.png") center/contain no-repeat;
+  animation:lab-float 4s ease-in-out infinite alternate;pointer-events:none;
+}
+#pricing [data-framer-name="Header"]::after {left:auto;right:0;background-image:url("/gradia/fT9gIH7gHsDqfRtIIXheXASlNLk.png");animation-delay:-2s}
+@media(max-width:740px){#pricing [data-framer-name="Header"]::before,#pricing [data-framer-name="Header"]::after{top:-25px}}
+[data-framer-name="Show"]:has(img[sizes*="138px"]) {display:none!important}
+.lab-contact {
+  position:fixed;inset:0;margin:auto;padding:48px 18px 32px;box-sizing:border-box;width:min(92vw,420px);
+  text-align:center;color:#282536;font:16px Inter,sans-serif;border-radius:32px;border:1px solid white;
+  background:radial-gradient(circle at top left,#ffebed,transparent 65%),linear-gradient(140deg,#fff,#f0edff);
+  box-shadow:0 25px 90px #30155142;
+}
+.lab-contact::backdrop {background:#25123c5c;backdrop-filter:blur(8px)}
+.lab-contact[open] {animation:lab-open .35s ease-out}
+.lab-contact h2 {font-size:clamp(22px,5vw,30px);letter-spacing:-.05em;margin:0}
+.lab-contact p {margin:10px 0 26px;color:#605a71;font-size:14px}
+.lab-contact button {position:absolute;right:15px;top:12px;border:none;border-radius:50%;width:34px;height:34px;background:white;font-size:24px;cursor:pointer}
+.lab-contact div {display:flex;justify-content:space-evenly}
+.lab-contact a {display:grid;justify-items:center;gap:16px;padding:8px;color:inherit;text-decoration:none;font-weight:600;perspective:450px}
+.lab-contact span {
+  display:grid;place-items:center;width:78px;height:78px;border-radius:24px;
+  background:radial-gradient(circle at 20% 100%,#ffdd74,#ff5166 40%,#a53adb 80%);
+  box-shadow:inset 2px 3px 5px #fff9,0 5px #a52d73,0 12px 20px #9d356c44;
+  transform:rotateX(var(--x,8deg)) rotateY(var(--y,-12deg));transition:transform .18s;
+}
+.lab-contact a+a span {background:linear-gradient(135deg,#49ccff,#085aba);box-shadow:inset 2px 3px 5px #fff9,0 5px #144d96,0 12px 20px #35689d44}
+.lab-contact svg {width:70%}
+.lab-contact a:is(:hover,:focus-visible) span {transform:translateY(-6px) rotateX(var(--x,0deg)) rotateY(var(--y,0deg)) scale(1.08)}
+@keyframes lab-open {from{opacity:0;transform:translateY(16px) scale(.93)}}
+@keyframes lab-float {to{transform:translateY(-12px) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.lab-contact[open],#pricing [data-framer-name="Header"]::before,#pricing [data-framer-name="Header"]::after{animation:none}.lab-contact a span{transition:none;transform:none!important}}

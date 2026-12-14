@@ -36,13 +36,11 @@ export function AnatomyHUDSection({
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3 reveal-fade-up">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-humorphic-orange tracking-wider">
             <span className="h-1.5 w-1.5 rounded-full bg-humorphic-orange animate-pulse" />
-            02 // ANATOMICAL DECONSTRUCTION // [INTERACTIVE_HUD]
+            Anatomy
           </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">
-            ROBOT <span className="text-humorphic-orange">ANATOMY</span> &amp; SUBSYSTEMS
-          </h2>
+          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">Robot anatomy</h2>
           <p className="text-sm sm:text-base text-slate-300">
-            Click or select key anatomical component pins to inspect structural specs, actuators, and hardware telemetry. Bidirectionally synchronized with the 3D scene.
+            Select a part of the robot to see how it works and explore its specifications.
           </p>
         </div>
 
@@ -231,10 +229,10 @@ export function AnatomyHUDSection({
               
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
                 <span className="text-xs font-mono font-bold text-[#97D7FF] tracking-wider">
-                  {currentSubsystem.code}
+                  {currentSubsystem.code.split('::').pop()?.trim().toLowerCase()}
                 </span>
                 <span className="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
-                  {currentSubsystem.status}
+                  {currentSubsystem.status.replace(/[\[\]]/g, '').toLowerCase()}
                 </span>
               </div>
 

@@ -19,11 +19,9 @@ export function ChallengesSection() {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3 reveal-fade-up">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-humorphic-orange tracking-wider">
             <span className="h-1.5 w-1.5 rounded-full bg-humorphic-orange animate-pulse" />
-            03 // ENGINEERING CASE STUDY // [RESEARCH_LOG]
+            Challenges
           </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">
-            CHALLENGES BEHIND BUILDING A <span className="text-humorphic-orange">HUMANOID</span> ROBOT
-          </h2>
+          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">How we solve engineering challenges</h2>
           <p className="text-sm sm:text-base text-slate-300">
             An interactive technical deep-dive into the complex physics, hardware constraints, and algorithmic hurdles of human-centered cybernetics.
           </p>

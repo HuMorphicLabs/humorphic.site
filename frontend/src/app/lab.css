@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.lab-shell {margin:0;color:#252632;font:500 16px/1.55 "Instrument Sans",Arial,sans-serif}
+.lab-shell main {min-height:65vh}
+.lab-shell main :is(.font-mono,.font-display,.font-sans,.uppercase) {font-family:inherit;letter-spacing:normal;text-transform:none}
+.lab-content {max-width:1240px;margin:auto}
+.lab-content section {scroll-margin-top:92px;padding-block:clamp(42px,6vw,86px)}
+.lab-intro {text-align:center;padding:clamp(32px,6vw,88px) 20px;animation:hp-enter .65s ease-out}
+.lab-intro img {display:block;margin:0 auto 16px;animation:drift 4s ease-in-out infinite alternate}
+.lab-intro p,.lab-content section .text-center>p {max-width:640px;margin:18px auto;color:#57576a;font-size:clamp(16px,1.6vw,21px);line-height:1.48}
+.lab-intro nav {display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.lab-intro h1,.lab-content h2 {font-weight:600;line-height:1.12;letter-spacing:-.045em!important;text-wrap:balance;color:#252632}
+.lab-intro h1 {font-size:clamp(38px,6vw,70px)}
+.lab-content h2 {font-size:clamp(32px,4vw,52px)}
+.lab-content h3 {letter-spacing:-.025em;font-weight:600}
+.lab-content .text-center>.inline-flex:first-child {border-radius:30px;padding:5px 16px;background:#fffaff;box-shadow:inset 0 0 8px #b454ef30;color:#832197;font-size:15px;margin-bottom:12px}
+.lab-content .text-center>.inline-flex:first-child>span:empty {display:none}
+.lab-story {display:flex;align-items:center;gap:6%;margin:24px 5%;padding:5%!important;border:1px solid #fff;border-radius:32px;background:#ffffffde;box-shadow:0 10px 36px #7135b811}
+.lab-story img {width:35%;border-radius:24px}
+.lab-story:nth-child(odd) {flex-direction:row-reverse;background:#f4f1ff}
+.lab-story p {margin:20px 0;font-size:18px;color:#545368}
+.lab-story a {margin:6px}
+.lab-shell main :is([class*="bg-cyber"],[class*="bg-[#0"],[class*="bg-[#1"],[class*="bg-slate-"],[class*="bg-black"],[class*="bg-gradient-"]):not(.fixed,.absolute) {
+  background:#ffffffdb;border-color:#e8dcfa;color:#292539
+}
+.lab-shell main :is(.bg-cyber-bg,section[id]) {background:transparent}
+.lab-shell main :is([class*="text-[#"],[class*="text-slate-"],.text-white,.text-transparent,[class*="text-gray-"]) {color:#343142;-webkit-text-fill-color:currentColor}
+.lab-shell main :is([class*="text-humorphic"],[class*="text-cyan"],[class*="text-emerald"]) {color:#802397}
+.lab-shell main :is(.rounded-2xl,.rounded-3xl,.rounded-xl).border:not(.absolute,.fixed) {
+  background:#fff;border:1px solid #e8ddfb;border-radius:24px;box-shadow:0 8px 26px #7235a810
+}
+.lab-shell main .grid>:nth-child(3n+1).border:not(button){background:#fff6f5}
+.lab-shell main .grid>:nth-child(3n+2).border:not(button){background:#edfcff}
+.lab-shell main :is(button,a).border,.lab-shell main :is(input,select,textarea) {border:1px solid #daccf0;border-radius:16px;background:#fff;color:#4f315e}
+.lab-shell main button:hover,.lab-shell main button[aria-pressed="true"] {background:#efe4ff;color:#661688}
+.lab-shell main :is(.fixed.inset-0,[role="dialog"]) {background:#25183e99}
+.lab-shell main .fixed.inset-0 button {background:white;color:#31243d}
+.lab-shell main .shadow-2xl {box-shadow:0 10px 32px #51278e14}
+.lab-shell main :is(.animate-ping,.animate-pulse,.pointer-events-none.bg-gradient-to-r,[class*="bg-[linear-gradient"]) {display:none}
+#anatomy svg [stroke^="rgba(255"] {stroke:#877ba9}
+#anatomy svg [stroke="#FFEFC4"] {stroke:#bb84cc}
+#anatomy svg [stroke="#97D7FF"] {stroke:#8c29cd}
+#anatomy svg [stroke="#97D7FF"].cursor-pointer {fill:#d3bafa}
+#anatomy button[class*="bg-[#086288"] {background:#eedfff;color:#5c1382;border-color:#b67beb}
+#anatomy [class*="bg-emerald"] {background:#dbf9ec;color:#12614c}
+@keyframes drift {to{transform:translateY(-7px) rotate(4deg)}}
+@supports (animation-timeline:view()){
+  .lab-content :is(.reveal-fade-up,.lab-story,.reveal-stagger-parent) {
+    animation:hp-enter linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 35%;
+  }
+}
+@media(max-width:680px){
+  .lab-story,.lab-story:nth-child(odd){flex-direction:column;gap:24px;text-align:center}
+  .lab-story img {width:60%}
+  .lab-intro nav a {font-size:14px;padding:8px 14px}
+  .lab-content {overflow:clip}
+}
+@media(prefers-reduced-motion:reduce){.lab-shell main *{animation:none!important;transition:none!important}}

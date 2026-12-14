@@ -203,12 +203,10 @@ export function OurWorkSection() {
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 space-y-4 reveal-fade-up">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-[#97D7FF] tracking-wider bg-cyber-card/80 border border-[#97D7FF]/30 px-3.5 py-1.5 rounded-full shadow-glow-sky">
             <span className="h-2 w-2 rounded-full bg-[#97D7FF] animate-pulse" />
-            05 // PHYSICAL HARDWARE & LAB R&D // [LAB_CAPTURES]
+            Our work
           </div>
           
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">
-            OUR <span className="text-[#97D7FF]">WORK</span> & PROTOTYPES
-          </h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">Our work and prototypes</h2>
           
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
             Authentic photographic documentation from the Humorphic Lab workbench — full bipedal humanoid skeleton, dual-leg servo kinematics, articulated robotic arms, biomorphic end-effectors, and live telemetry testing.

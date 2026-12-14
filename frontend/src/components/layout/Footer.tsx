@@ -36,7 +36,7 @@ export const Footer = ({ onOpenNeuralLink }: FooterProps) => {
 
             <span className="text-white/20 hidden sm:inline select-none">•</span>
 
-            {/* Column 2: Services (Application & Robot Features) */}
+            {/* Column 2: Services (Challenges & Robot Features) */}
             <div className="flex items-center gap-2.5">
               <span className="footer-heading-dot h-1.5 w-1.5 rounded-full bg-[#97D7FF] shadow-[0_0_8px_rgba(151,215,255,0.8)] shrink-0" />
               <h3 className="font-display font-bold text-xs uppercase tracking-wider text-white shrink-0">
@@ -44,14 +44,14 @@ export const Footer = ({ onOpenNeuralLink }: FooterProps) => {
               </h3>
               <div className="flex items-center gap-2">
                 <Link
-                  href="#application"
+                  href="/humorphic#challenges"
                   className="footer-nav-link font-sans text-xs text-[#E2E8F0] hover:text-[#97D7FF] transition-colors duration-200 font-medium"
                 >
-                  Application
+                  Challenges
                 </Link>
                 <span className="text-white/20 select-none">/</span>
                 <Link
-                  href="/#features"
+                  href="/humorphic#features"
                   className="footer-nav-link font-sans text-xs text-[#E2E8F0] hover:text-[#97D7FF] transition-colors duration-200 font-medium"
                 >
                   Robot Features
@@ -65,7 +65,7 @@ export const Footer = ({ onOpenNeuralLink }: FooterProps) => {
             <div className="flex items-center gap-2">
               <span className="footer-heading-dot h-1.5 w-1.5 rounded-full bg-[#97D7FF] shadow-[0_0_8px_rgba(151,215,255,0.8)] shrink-0" />
               <Link
-                href="#contact"
+                href="/#contact"
                 className="footer-nav-link font-display font-bold text-xs uppercase tracking-wider text-[#E2E8F0] hover:text-[#97D7FF] transition-colors duration-200 inline-flex items-center gap-1 group"
               >
                 <span className="group-hover:translate-x-0.5 transition-transform">Contact Us</span>

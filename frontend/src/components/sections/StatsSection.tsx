@@ -107,11 +107,9 @@ export function StatsSection() {
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3 reveal-fade-up">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-humorphic-orange tracking-wider bg-cyber-card/80 border border-humorphic-orange/30 px-3 py-1 rounded-full shadow-glow">
             <span className="h-1.5 w-1.5 rounded-full bg-humorphic-orange animate-pulse" />
-            06 // TELEMETRY &amp; METRICS // [PROJECT_STATS]
+            Stats
           </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">
-            ROBOT AT A <span className="text-humorphic-orange">GLANCE</span>
-          </h2>
+          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-wide uppercase reveal-blur-sharp">The robot and the team</h2>
           <p className="text-sm sm:text-base text-slate-300">
             Key empirical engineering metrics, fabrication volumes, testing benchmarks, and verified club team directory for Humorphic Lab.
           </p>
@@ -246,7 +244,7 @@ export function StatsSection() {
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-[#F4AC06]" />
                   <h3 className="text-xs font-display uppercase tracking-widest text-[#FFBA08] font-bold">
-                    01 // CLUB LEADERSHIP &amp; SUPERVISION
+                    Club leadership
                   </h3>
                 </div>
                 <span className="px-3 py-1 rounded-full text-[11px] font-sans font-medium tracking-wide bg-[#FFBA08]/10 text-[#FFBA08] border border-[#FFBA08]/30 flex items-center gap-1.5 shadow-[0_0_12px_rgba(255,186,8,0.15)]">
@@ -330,7 +328,7 @@ export function StatsSection() {
                 <div className="space-y-1">
                   <div className="text-xs font-display text-[#F4AC06] uppercase tracking-widest font-semibold flex items-center gap-1.5">
                     <span className="h-1 w-1 rounded-full bg-[#F4AC06]" />
-                    02 // MEMBERSHIP &amp; STRUCTURE
+                    Members and teams
                   </div>
                   <h3 className="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
                     {teamSubView === 'directory' ? (

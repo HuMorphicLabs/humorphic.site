@@ -6,18 +6,12 @@
 
 :root {
   /* Official Humorphic Lab Palette */
-  --primary-color: #086288;
-  /* Deep Teal */
-  --secondary-color: #4D8DBA;
-  /* Steel Blue */
-  --accent-color: #97D7FF;
-  /* Sky Blue */
-  --cream-color: #FFEFC4;
-  /* Soft Cream Yellow */
-  --text-color: #102A36;
-  /* Deep Teal Dark Text */
-  --background-color: #05131D;
-  /* Deep Oceanic Dark Teal Background */
+  --primary-color: #086288;       /* Deep Teal */
+  --secondary-color: #4D8DBA;     /* Steel Blue */
+  --accent-color: #97D7FF;        /* Sky Blue */
+  --cream-color: #FFEFC4;         /* Soft Cream Yellow */
+  --text-color: #102A36;          /* Deep Teal Dark Text */
+  --background-color: #05131D;    /* Deep Oceanic Dark Teal Background */
 
   --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-space: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -62,8 +56,10 @@ html {
 
 /* Scanline / Hologram Micro Effects */
 .scanlines {
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%,
-      rgba(8, 98, 136, 0.25) 50%);
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(8, 98, 136, 0.25) 50%
+  );
   background-size: 100% 4px;
   pointer-events: none;
 }
@@ -95,59 +91,20 @@ html {
   transform: translateY(0) scale(1);
 }
 
-.reveal-stagger-parent>* {
+.reveal-stagger-parent > * {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal-stagger-parent.is-revealed>*:nth-child(1) {
-  transition-delay: 0.05s;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-stagger-parent.is-revealed>*:nth-child(2) {
-  transition-delay: 0.12s;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-stagger-parent.is-revealed>*:nth-child(3) {
-  transition-delay: 0.19s;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-stagger-parent.is-revealed>*:nth-child(4) {
-  transition-delay: 0.26s;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-stagger-parent.is-revealed>*:nth-child(5) {
-  transition-delay: 0.33s;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-stagger-parent.is-revealed>*:nth-child(6) {
-  transition-delay: 0.40s;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-stagger-parent.is-revealed>*:nth-child(7) {
-  transition-delay: 0.47s;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-stagger-parent.is-revealed>*:nth-child(8) {
-  transition-delay: 0.54s;
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal-stagger-parent.is-revealed > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+.reveal-stagger-parent.is-revealed > *:nth-child(2) { transition-delay: 0.12s; opacity: 1; transform: translateY(0); }
+.reveal-stagger-parent.is-revealed > *:nth-child(3) { transition-delay: 0.19s; opacity: 1; transform: translateY(0); }
+.reveal-stagger-parent.is-revealed > *:nth-child(4) { transition-delay: 0.26s; opacity: 1; transform: translateY(0); }
+.reveal-stagger-parent.is-revealed > *:nth-child(5) { transition-delay: 0.33s; opacity: 1; transform: translateY(0); }
+.reveal-stagger-parent.is-revealed > *:nth-child(6) { transition-delay: 0.40s; opacity: 1; transform: translateY(0); }
+.reveal-stagger-parent.is-revealed > *:nth-child(7) { transition-delay: 0.47s; opacity: 1; transform: translateY(0); }
+.reveal-stagger-parent.is-revealed > *:nth-child(8) { transition-delay: 0.54s; opacity: 1; transform: translateY(0); }
 
 /* High-Legibility Backdrop Scrim for Hero Text */
 .hero-text-glow {
@@ -409,7 +366,7 @@ html.light #challenges {
   background-color: #FFF9F2 !important;
 }
 
-html.light #challenges>div>div.rounded-2xl,
+html.light #challenges > div > div.rounded-2xl,
 html.light #challenges [data-scroll-card="true"] {
   background-color: #F3E6D5 !important;
   border-color: rgba(212, 80, 96, 0.35) !important;
@@ -1027,32 +984,24 @@ html.has-robot-cursor * {
    GPU-accelerated keyframes using transform & opacity only
    ========================================================================= */
 @keyframes animeRobotPatrol {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translate3d(0px, 0px, 0) rotate(0deg);
   }
-
   25% {
     transform: translate3d(-28px, -2px, 0) rotate(-2deg);
   }
-
   50% {
     transform: translate3d(-44px, 0px, 0) rotate(0deg);
   }
-
   75% {
     transform: translate3d(-14px, -2px, 0) rotate(2deg);
   }
 }
 
 @keyframes animeRobotPatrolMobile {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translate3d(0px, 0px, 0);
   }
-
   50% {
     transform: translate3d(-16px, 0px, 0);
   }
@@ -1063,16 +1012,13 @@ html.has-robot-cursor * {
     opacity: 0;
     transform: translate3d(48px, 44px, 0) scale(0.68) rotate(8deg);
   }
-
   55% {
     opacity: 1;
     transform: translate3d(-6px, -16px, 0) scale(1.06) rotate(-4deg);
   }
-
   78% {
     transform: translate3d(3px, 4px, 0) scale(0.97) rotate(2deg);
   }
-
   100% {
     opacity: 1;
     transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg);
@@ -1080,158 +1026,115 @@ html.has-robot-cursor * {
 }
 
 @keyframes animeRobotFloat {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translate3d(0px, 0px, 0);
   }
-
   50% {
     transform: translate3d(0px, -12px, 0);
   }
 }
 
 @keyframes animeRobotExcitedBounce {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translate3d(0px, 0px, 0) scale(1);
   }
-
   25% {
     transform: translate3d(0px, -18px, 0) scale(1.06) rotate(-4deg);
   }
-
   55% {
     transform: translate3d(0px, 2px, 0) scale(0.96) rotate(4deg);
   }
-
   80% {
     transform: translate3d(0px, -10px, 0) scale(1.03);
   }
 }
 
 @keyframes animeRobotBodySway {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: rotate(-1.5deg);
   }
-
   50% {
     transform: rotate(2.2deg);
   }
 }
 
 @keyframes animeRobotHeadLook {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: rotate(0deg) translate3d(0px, 0px, 0);
   }
-
   20% {
     transform: rotate(-4deg) translate3d(-2px, -1px, 0);
   }
-
   45% {
     transform: rotate(3.5deg) translate3d(2px, 0px, 0);
   }
-
   70% {
     transform: rotate(-2deg) translate3d(-1px, 1px, 0);
   }
 }
 
 @keyframes animeRobotFaceScan {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translate3d(0px, 0px, 0);
   }
-
   25% {
     transform: translate3d(-3px, -1px, 0);
   }
-
   55% {
     transform: translate3d(3.5px, 0px, 0);
   }
-
   80% {
     transform: translate3d(0px, 1px, 0);
   }
 }
 
 @keyframes animeRobotBlink {
-
-  0%,
-  44%,
-  48%,
-  92%,
-  96%,
-  100% {
+  0%, 44%, 48%, 92%, 96%, 100% {
     transform: scaleY(1);
   }
-
-  46%,
-  94% {
+  46%, 94% {
     transform: scaleY(0.1);
   }
 }
 
 @keyframes animeRobotWaveArm {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: rotate(0deg);
   }
-
   25% {
     transform: rotate(-14deg);
   }
-
   50% {
     transform: rotate(6deg);
   }
-
   75% {
     transform: rotate(-12deg);
   }
 }
 
 @keyframes animeRobotWaveHand {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: rotate(-10deg);
   }
-
   50% {
     transform: rotate(18deg);
   }
 }
 
 @keyframes animeRobotLeftArm {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: rotate(0deg);
   }
-
   50% {
     transform: rotate(10deg);
   }
 }
 
 @keyframes animeRobotThrusterPulse {
-
-  0%,
-  100% {
+  0%, 100% {
     opacity: 0.72;
     transform: scaleY(0.92);
   }
-
   50% {
     opacity: 1;
     transform: scaleY(1.16);
@@ -1239,13 +1142,10 @@ html.has-robot-cursor * {
 }
 
 @keyframes animeRobotShadowPulse {
-
-  0%,
-  100% {
+  0%, 100% {
     opacity: 0.45;
     transform: translateX(-50%) scaleX(1);
   }
-
   50% {
     opacity: 0.25;
     transform: translateX(-50%) scaleX(0.8);
@@ -1362,7 +1262,6 @@ html.has-robot-cursor * {
     opacity: 0.9;
     transform: translate(-50%, -50%) scale(0.25);
   }
-
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) scale(1.85);
@@ -1389,12 +1288,10 @@ html.has-robot-cursor * {
     opacity: 0;
     transform: translate3d(-110px, 24px, 0) scale(0.75);
   }
-
   65% {
     opacity: 1;
     transform: translate3d(12px, -10px, 0) scale(1.05);
   }
-
   100% {
     opacity: 1;
     transform: translate3d(0px, 0px, 0) scale(1);
@@ -1406,12 +1303,10 @@ html.has-robot-cursor * {
     opacity: 0;
     transform: translate3d(110px, 24px, 0) scale(0.75);
   }
-
   65% {
     opacity: 1;
     transform: translate3d(-12px, -14px, 0) scale(1.05);
   }
-
   100% {
     opacity: 1;
     transform: translate3d(0px, 0px, 0) scale(1);
@@ -1423,12 +1318,10 @@ html.has-robot-cursor * {
     opacity: 0;
     transform: translate3d(-40px, -90px, 0) rotate(-12deg) scale(0.7);
   }
-
   70% {
     opacity: 1;
     transform: translate3d(6px, 8px, 0) rotate(4deg) scale(1.04);
   }
-
   100% {
     opacity: 1;
     transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
@@ -1440,12 +1333,10 @@ html.has-robot-cursor * {
     opacity: 0;
     transform: translate3d(60px, -90px, 0) rotate(12deg) scale(0.7);
   }
-
   70% {
     opacity: 1;
     transform: translate3d(-6px, 8px, 0) rotate(-4deg) scale(1.04);
   }
-
   100% {
     opacity: 1;
     transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
@@ -1453,60 +1344,45 @@ html.has-robot-cursor * {
 }
 
 @keyframes miniArmWave {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: rotate(0deg);
   }
-
   50% {
     transform: rotate(-24deg);
   }
 }
 
 @keyframes miniLegStepL {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translate3d(0px, 0px, 0) rotate(-6deg);
   }
-
   50% {
     transform: translate3d(0px, -4px, 0) rotate(10deg);
   }
 }
 
 @keyframes miniLegStepR {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translate3d(0px, -4px, 0) rotate(10deg);
   }
-
   50% {
     transform: translate3d(0px, 0px, 0) rotate(-6deg);
   }
 }
 
 @keyframes miniRobotBob {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translate3d(0px, 0px, 0);
   }
-
   50% {
     transform: translate3d(0px, -6px, 0);
   }
 }
 
 @keyframes miniRobotWalkBounce {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translate3d(0px, 0px, 0) rotate(-2deg);
   }
-
   50% {
     transform: translate3d(0px, -4px, 0) rotate(2deg);
   }
@@ -1573,12 +1449,9 @@ section h2:hover {
 }
 
 @keyframes scrollHighlightGlow {
-
-  0%,
-  100% {
+  0%, 100% {
     text-shadow: 0 0 12px rgba(151, 215, 255, 0.35);
   }
-
   50% {
     text-shadow: 0 0 24px rgba(151, 215, 255, 0.7), 0 0 10px rgba(255, 239, 196, 0.45);
   }
@@ -1592,7 +1465,6 @@ section h2:hover {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
-
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -1600,7 +1472,6 @@ section h2:hover {
 
 /* Respect prefers-reduced-motion accessibility settings */
 @media (prefers-reduced-motion: reduce) {
-
   .robot-cursor-hand,
   .robot-cursor-ripple,
   section h2 {
@@ -1639,3 +1510,6 @@ section h2:hover {
     animation: none !important;
   }
 }
+
+
+
