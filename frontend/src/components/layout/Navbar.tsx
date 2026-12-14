@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
@@ -12,8 +12,33 @@ import { ThemeToggle } from '@/components/layout/ThemeToggle';
 
 export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
   const pathname = usePathname();
   const { user, isAuthenticated, logout } = useAuth();
+
+  useEffect(() => {
+    if (pathname !== '/') {
+      setActiveSection('');
+      return;
+    }
+
+    const sectionIds = ['features', 'anatomy', 'challenges', 'journey', 'our-work', 'stats'];
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 140;
+      let current = '';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          current = `/#${id}`;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [pathname]);
 
   const navLinks = [
     { name: 'FEATURES', href: '/#features' },
@@ -48,18 +73,23 @@ export const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-5">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = pathname === link.href || (pathname === '/' && activeSection === link.href);
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-xs font-mono font-semibold tracking-wider transition-colors duration-200 hover:text-[#97D7FF] ${
-                    isActive ? 'text-[#97D7FF]' : 'text-slate-300'
+                  className={`relative py-1.5 px-1 text-xs font-mono font-semibold tracking-wider transition-all duration-200 hover:text-[#97D7FF] group ${
+                    isActive ? 'text-[#97D7FF] drop-shadow-[0_0_8px_rgba(151,215,255,0.6)]' : 'text-slate-300'
                   }`}
                 >
-                  {link.name}
+                  <span>{link.name}</span>
+                  <span
+                    className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#086288] via-[#97D7FF] to-[#FFEFC4] transition-all duration-300 ${
+                      isActive ? 'opacity-100 scale-x-100 shadow-[0_0_10px_#97D7FF]' : 'opacity-0 scale-x-0 group-hover:opacity-75 group-hover:scale-x-100'
+                    }`}
+                  />
                 </Link>
               );
             })}

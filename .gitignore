@@ -16,6 +16,11 @@ yarn-error.log*
 out/
 build/
 dist/
+scripts/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+.turbo/
 
 # Python / Backend
 __pycache__/
@@ -29,6 +34,9 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
 
 # Django static and media
 backend/media/*

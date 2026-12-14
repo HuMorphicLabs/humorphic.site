@@ -5,6 +5,7 @@ import { SITE_CONFIG } from '@/config/site';
 import { Button } from '@/components/ui/Button';
 import { Bot, Users, Activity, Compass, Cpu, ChevronDown } from 'lucide-react';
 import { HeroRobot } from '@/components/3d/HeroRobot';
+import { AnimeHeroRobot } from '@/components/sections/AnimeHeroRobot';
 
 export interface HeroSectionProps {
   onExploreRobot?: () => void;
@@ -166,6 +167,9 @@ export function HeroSection({
         </div>
 
       </div>
+
+      {/* Cute Futuristic Anime/Cartoon Companion Robot */}
+      <AnimeHeroRobot />
 
     </section>
   );

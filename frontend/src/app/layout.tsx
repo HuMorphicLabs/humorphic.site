@@ -3,6 +3,11 @@ import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ThemeProvider } from '@/context/ThemeContext';
+import { RobotHandCursor } from '@/components/ui/RobotHandCursor';
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: 'Humorphic Lab - Autonomous Robotics & 3D Cybernetics',
@@ -36,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="dark scroll-smooth"
+      className={cn("dark scroll-smooth", "font-sans", geist.variable)}
       suppressHydrationWarning
     >
       <head>
@@ -61,6 +66,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-cyber-bg text-slate-100 antialiased flex flex-col justify-between">
         <ThemeProvider>
+          <RobotHandCursor />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
