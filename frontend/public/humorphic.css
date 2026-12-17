@@ -62,3 +62,80 @@ footer a:hover::before {transform:translateY(-2px)}
 @keyframes lab-open {from{opacity:0;transform:translateY(16px) scale(.93)}}
 @keyframes lab-float {to{transform:translateY(-12px) rotate(12deg)}}
 @media(prefers-reduced-motion:reduce){.lab-contact[open],#pricing [data-framer-name="Header"]::before,#pricing [data-framer-name="Header"]::after{animation:none}.lab-contact a span{transition:none;transform:none!important}}
+
+/* Inside the Robotics Lab carousel cards + member detail modal */
+.object-cover {object-fit:cover}
+.object-top {object-position:top}
+.hp-lab-card {cursor:pointer!important}
+.hp-lab-card-inner {transition:box-shadow .28s ease}
+.hp-lab-card-img {transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.hp-lab-card:is(:hover,:focus-visible) .hp-lab-card-img {transform:scale(1.045)}
+.hp-lab-card:is(:hover,:focus-visible) .hp-lab-card-inner {
+  box-shadow:0 0 0 1px rgba(151,215,255,.45),0 18px 40px rgba(5,19,29,.45);
+}
+.hp-lab-card:focus-visible {outline:2px solid #97D7FF;outline-offset:4px}
+.hp-lab-card-inner::after {
+  content:attr(data-hint);position:absolute;left:50%;bottom:16px;z-index:3;
+  transform:translate(-50%,8px);opacity:0;pointer-events:none;
+  padding:7px 14px;border-radius:999px;font:600 12px/1 "Instrument Sans",Inter,sans-serif;
+  letter-spacing:.02em;color:#f1f7fa;background:rgba(5,19,29,.84);
+  border:1px solid rgba(151,215,255,.35);backdrop-filter:blur(10px);
+  box-shadow:0 8px 20px rgba(0,0,0,.35);
+  transition:opacity .24s ease,transform .24s ease;white-space:nowrap;
+}
+.hp-lab-card:is(:hover,:focus-visible) .hp-lab-card-inner::after {opacity:1;transform:translate(-50%,0)}
+
+.hp-team-modal-backdrop {
+  position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(4,10,18,.78);backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .24s ease,visibility .24s ease;
+}
+.hp-team-modal-backdrop.is-open {opacity:1;visibility:visible;pointer-events:auto}
+.hp-team-modal {
+  position:relative;width:min(100%,760px);max-height:min(90dvh,760px);overflow-y:auto;
+  border-radius:24px;border:1px solid rgba(151,215,255,.22);
+  background:radial-gradient(circle at top right,rgba(8,98,136,.28),transparent 55%),
+    linear-gradient(155deg,#091a28,#0d2437 55%,#05131d);
+  color:#f1f7fa;font-family:"Instrument Sans",Inter,sans-serif;
+  box-shadow:0 28px 80px rgba(0,0,0,.65),0 0 36px rgba(8,98,136,.28);
+  transform:translateY(14px) scale(.96);opacity:0;
+  transition:transform .28s cubic-bezier(.16,1,.3,1),opacity .24s ease;
+}
+.hp-team-modal-backdrop.is-open .hp-team-modal {transform:translateY(0) scale(1);opacity:1}
+.hp-team-modal-close {
+  position:absolute;top:14px;right:14px;z-index:2;width:36px;height:36px;
+  display:grid;place-items:center;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(151,215,255,.25);background:rgba(5,19,29,.78);color:#e2eef6;
+  font-size:22px;line-height:1;transition:background .2s,border-color .2s,transform .2s;
+}
+.hp-team-modal-close:hover {background:rgba(8,98,136,.65);border-color:#97D7FF;color:#fff;transform:scale(1.06)}
+.hp-team-modal-close:focus-visible {outline:2px solid #97D7FF;outline-offset:2px}
+.hp-team-modal-grid {display:grid;grid-template-columns:minmax(220px,290px) 1fr;gap:0}
+.hp-team-modal-media {position:relative;min-height:320px;background:#07131d;overflow:hidden}
+.hp-team-modal-img {width:100%;height:100%;display:block;object-fit:cover;object-position:top}
+.hp-team-modal-body {padding:32px 32px 28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.hp-team-modal-badge {
+  align-self:flex-start;padding:5px 11px;border-radius:999px;
+  font:600 11px/1 "Instrument Sans",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  color:#97D7FF;background:rgba(8,98,136,.28);border:1px solid rgba(151,215,255,.28);
+}
+.hp-team-modal-name {margin:4px 0 0;font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:#fff}
+.hp-team-modal-role {margin:0;font-size:15px;font-weight:600;color:#FFEFC4}
+.hp-team-modal-bio {margin:4px 0 0;font-size:15px;line-height:1.6;color:#cbd5e1}
+.hp-team-modal-socials {display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.hp-team-modal-social {
+  display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;
+  border:1px solid rgba(151,215,255,.25);background:rgba(13,43,62,.65);color:#f1f7fa;
+  text-decoration:none;font-size:13px;font-weight:600;transition:background .2s,border-color .2s,transform .2s;
+}
+.hp-team-modal-social svg {width:16px;height:16px;flex-shrink:0}
+.hp-team-modal-social:hover {background:rgba(8,98,136,.72);border-color:#97D7FF;transform:translateY(-2px)}
+@media(max-width:680px){
+  .hp-team-modal-grid {grid-template-columns:1fr}
+  .hp-team-modal-media {height:280px;min-height:0}
+  .hp-team-modal-body {padding:22px 20px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hp-lab-card-inner,.hp-lab-card-img,.hp-lab-card-inner::after,.hp-team-modal-backdrop,.hp-team-modal,.hp-team-modal-close,.hp-team-modal-social {transition:none!important}
+}
