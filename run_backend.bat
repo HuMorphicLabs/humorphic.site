@@ -8,7 +8,9 @@ echo Health Check:  http://localhost:8000/api/v1/health/
 echo Swagger UI:    http://localhost:8000/api/docs/
 echo ========================================================
 cd /d "%~dp0backend"
-IF EXIST "venv\Scripts\python.exe" (
+IF EXIST "..\venv\Scripts\python.exe" (
+    ..\venv\Scripts\python.exe manage.py runserver 0.0.0.0:8000
+) ELSE IF EXIST "venv\Scripts\python.exe" (
     venv\Scripts\python.exe manage.py runserver 0.0.0.0:8000
 ) ELSE (
     python manage.py runserver 0.0.0.0:8000
