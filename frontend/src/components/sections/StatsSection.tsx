@@ -8,7 +8,6 @@ import {
   CLUB_LEADERSHIP,
   TEAMS_DATA,
   MEMBERSHIP_DIRECTORY,
-  TOTAL_UNIQUE_MEMBERS,
   UniqueMemberDirectoryEntry,
 } from '@/config/teamData';
 import {
@@ -66,9 +65,23 @@ export function StatsSection() {
     return () => clearInterval(interval);
   }, []);
 
+  const [directory,setDirectory] = useState(MEMBERSHIP_DIRECTORY);
+  useEffect(()=>{
+    const update = () => {
+      const members = (window as any).labContent?.members;
+      if (members) setDirectory(members.map((m:any)=>({
+        ...m, designation:m.title, initials:m.name.split(/\s+/).map((n:string)=>n[0]).slice(0,2).join(''),
+        teams:m.teams || [], photo:m.images?.[0]?.url
+      })));
+    };
+    update();
+    document.addEventListener('lab-content',update);
+    return ()=>document.removeEventListener('lab-content',update);
+  },[]);
+  const TOTAL_UNIQUE_MEMBERS = directory.length;
   // Filtered members in directory view
   const filteredMembers = useMemo(() => {
-    return MEMBERSHIP_DIRECTORY.filter((member) => {
+    return directory.filter((member) => {
       const matchesSearch =
         member.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         member.teams.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase())) ||
@@ -83,7 +96,7 @@ export function StatsSection() {
         t.toLowerCase().includes(directoryFilter.toLowerCase())
       );
     });
-  }, [searchQuery, directoryFilter]);
+  }, [searchQuery, directoryFilter, directory]);
 
   const directoryFilters = [
     { id: 'ALL', label: `ALL (${TOTAL_UNIQUE_MEMBERS})` },
@@ -430,7 +443,7 @@ export function StatsSection() {
                                     : 'bg-[#03071E] border border-white/15 text-slate-200'
                                 }`}
                               >
-                                {member.initials}
+                                {(member as any).photo ? <img src={(member as any).photo} alt={member.name} className="w-full h-full rounded-full object-cover" /> : member.initials}
                               </div>
                               <div className="min-w-0">
                                 <h4 className="text-base font-display font-bold text-white tracking-tight truncate group-hover:text-[#FFBA08] transition-colors">

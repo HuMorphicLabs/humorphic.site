@@ -73,7 +73,7 @@ export function ModelViewer({
   const [wireframe, setWireframe] = useState(false);
   const [highLighting, setHighLighting] = useState(false);
   const [useFallback2D, setUseFallback2D] = useState(false);
-  const [activeModelChoice, setActiveModelChoice] = useState<'procedural' | 'glb'>('procedural');
+  const [activeModelChoice, setActiveModelChoice] = useState<'procedural' | 'glb'>(modelUrl ? 'glb' : 'procedural');
 
   useEffect(() => {
     setIsMounted(true);

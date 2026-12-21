@@ -15,6 +15,7 @@ yarn-error.log*
 .next/
 out/
 .wrangler/
+frontend/studio/wrangler.jsonc
 build/
 dist/
 scripts/

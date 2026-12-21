@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HumorPHiC · Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282337;background:repeating-linear-gradient(45deg,transparent 0 5px,#a473fd11 5px 6px),radial-gradient(ellipse at 35% 22%,#ffe7ef,transparent 55%),#f4f2ff;background-attachment:fixed;font:15px/1.5 system-ui,sans-serif}h1,h2,h3,p{margin:0 0 12px}h1,h2{letter-spacing:-.04em;line-height:1.15}h1{font-size:32px}p,small{color:#645c76}label{display:block;font-weight:600;font-size:13px;margin:12px 0}input,textarea,select,button,.btn{font:inherit;color:inherit;background:#fff;border:1px solid #e0d8ee;border-radius:13px;padding:10px 14px;max-width:100%}input,textarea,select{width:100%;display:block;margin-top:5px;font-size:15px;font-weight:400}textarea{min-height:90px;resize:vertical}button,.btn{display:inline-block;cursor:pointer;font-weight:600;font-size:14px;transition:.18s;text-decoration:none}button:hover,.btn:hover,button.on{background:#f2e9ff;border-color:#bb94f6}button:disabled{opacity:.45;cursor:wait}.primary,.primary:hover{background:#6623a4;color:white;border-color:transparent;box-shadow:0 4px 12px #7628b028}.primary:hover{background:#8426b5}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #cca0ff}main{max-width:1580px;margin:auto;padding:20px 3%}.card,header,nav{background:#ffffffef;border-radius:24px;padding:22px;box-shadow:0 8px 26px #653e9120;border:1px solid white}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,nav{padding:10px 16px;margin-bottom:14px}header img,#login img{width:50px;height:50px;object-fit:contain}strong{font-size:18px;letter-spacing:-.04em}.push{margin-left:auto}nav button{border-color:transparent}#login{width:min(420px,92%);margin:9vh auto;padding:34px}#login .primary{width:100%;margin:8px 0 14px}#login img{width:74px;height:74px}#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#30233e;color:white;border-radius:16px;padding:14px 20px;z-index:20;max-width:90%}#notice:empty,[hidden]{display:none!important}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}.frame{background:#ede8fa;border-radius:20px;overflow:hidden;text-align:center}iframe{display:block;width:100%;height:74vh;border:0;margin:auto;background:white}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(282px,100%),1fr));gap:16px}.tile{object-fit:cover;width:100%;height:180px;border-radius:16px;background:#f4f0fb}.bar{margin-bottom:16px}.bar select{width:auto;margin:0}.card{min-width:0;overflow-wrap:anywhere}.choice{display:block;margin:8px 0;width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.danger{color:#ac3347}.muted{font-size:13px;color:#655b7a}#fields{max-height:74vh;overflow:auto}.badge{font-size:12px;letter-spacing:.09em;color:#73349a;text-transform:uppercase}.upload{margin:12px 0}.upload input{font-size:13px}.row>*{min-width:0}dialog{border:0;border-radius:22px;max-width:min(850px,92vw);width:90vw}dialog::backdrop{background:#20123480}a{color:#6e259d}#google{margin-top:10px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}iframe{height:52vh}main{padding:10px}header,nav{padding:10px}header .push{margin:0}nav{flex-wrap:nowrap;overflow:auto}nav button{white-space:nowrap}#fields{max-height:none}button{padding:9px 11px}}
+</style></head><body>
+<form id="login" class="card" hidden>
+<img src="https://humorphichlabs.club/copper.png" alt=""><h1>Lab studio</h1><p id="intro">Sign in to manage HumorPHiC labs.</p>
+<label>Email<input type="email" name="email" autocomplete="username" required></label>
+<label id="setup" hidden>One-time setup code<input name="code" autocomplete="off"></label>
+<label><span id="passLabel">Password</span><input type="password" name="password" minlength="12" autocomplete="current-password" required></label>
+<button id="signin" class="primary">Sign in</button><div id="google"></div></form>
+<main hidden><header><img src="https://humorphichlabs.club/copper.png" alt=""><strong>HumorPHiC studio</strong><span class="push muted" id="status">Live version</span><button id="discard">Discard draft</button><button class="primary" id="publish">Publish changes</button><button id="logout">Sign out</button></header>
+<nav id="tabs"></nav><section id="workspace"></section></main><dialog id="library"></dialog><div id="notice" role="status"></div>
+<script>
+const $=s=>document.querySelector(s), base='https://humorphichlabs.club';
+let data,etag,tab='Pages',selecting=true,dirty=false,timeout,source='/',selected,libraryItems=[];
+const notify=message=>{const n=$('#notice');n.textContent=message;clearTimeout(timeout);timeout=setTimeout(()=>n.textContent='',5500)};
+window.onunhandledrejection=e=>notify(e.reason.message||'Something went wrong');
+const esc=x=>String(x??'').replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
+async function api(path,body={}){
+ const file=body instanceof File;
+ const response=await fetch('/'+path,{method:'POST',headers:{'X-Studio':'1',...(file?{'X-Name':encodeURIComponent(body.name)}:{'Content-Type':'application/json'})},body:file?body:JSON.stringify(body)});
+ const result=await response.json();
+ if(!response.ok){if(response.status===401&&path!=='login')location.reload();throw Error(result.error)}
+ return result;
+}
+async function sign(body){
+ $('#signin').disabled=true;
+ try {await api('login',body);location.reload()}finally{$('#signin').disabled=false}
+}
+$('#login').onsubmit=e=>{e.preventDefault();sign(Object.fromEntries(new FormData(e.target)))};
+$('#logout').onclick=async()=>{if(!dirty||confirm('Discard unpublished changes and sign out?')){await api('logout');dirty=false;location.reload()}};
+$('#discard').onclick=()=>{if(confirm('Reload the published version?')){dirty=false;location.reload()}};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+function changed(){dirty=true;$('#status').textContent='Unpublished draft';preview()}
+$('#publish').onclick=async()=>{
+ if(!dirty)return notify('No changes yet.');
+ if(!confirm('Publish this draft to both production domains?'))return;
+ $('#publish').disabled=true;
+ try{const snapshot=JSON.stringify(data);const res=await api('publish',{data,etag});etag=res.etag;dirty=JSON.stringify(data)!==snapshot;$('#status').textContent=dirty?'Unpublished draft':'Published';notify('Published. Refresh the public page to see changes.')}
+ finally{$('#publish').disabled=false}
+};
+async function initial(){
+ const state=await api('status');
+ if(!state.signed){
+   $('#login').hidden=false;
+   if(state.setup){$('#setup').hidden=false;$('#intro').textContent='Activate your account with the private setup code. Choose a password of at least 12 characters.';$('#passLabel').textContent='New password';$('#signin').textContent='Set password and sign in';$('input[name=password]').autocomplete='new-password'}
+   if(state.client){
+     const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';
+     script.onload=()=>{google.accounts.id.initialize({client_id:state.client,callback:r=>sign({credential:r.credential})});google.accounts.id.renderButton($('#google'),{theme:'outline',size:'large',shape:'pill'})};
+     document.head.append(script);
+   }
+   return;
+ }
+ const live=await api('read');etag=live.etag;data=live.data;
+ if(!data) data=await api('defaults');
+ $('main').hidden=false;render();
+}
+const tabs=['Pages','Members','Media','Anatomy','Library','Changes','History'];
+const work=$('#workspace');
+function render(){
+ $('#tabs').innerHTML=tabs.map(t=>'<button class="'+(t===tab?'on':'')+'">'+t+'</button>').join('');
+ $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.textContent;render()});
+ work.replaceChildren();
+ if(tab==='Pages')pages();
+ if(tab==='Members')cards('members');
+ if(tab==='Media')cards('gallery');
+ if(tab==='Anatomy')cards('models');
+ if(tab==='Library'||tab==='History')browse(work,tab==='History');
+ if(tab==='Changes')changes();
+}
+function preview(){
+ const frame=$('iframe#site');
+ if(frame)frame.contentWindow.postMessage({kind:'draft',data,selecting},base);
+}
+function pages(){
+ work.innerHTML='<div class="row bar"><select id="page"></select><button id="mode"></button><button id="size">Phone preview</button><a class="btn push" target="_blank" rel="noopener" id="live">Open live ↗</a></div><div class="layout"><div class="frame"><iframe title="Production preview" id="site"></iframe></div><aside id="fields" class="card"><h2>Edit the page</h2><p>Select text, an image or a link in the preview. Matching copies in the same section update together.</p><p>Switch to Browse to open menus and expand cards. Switch back to Edit to select content.</p></aside></div>';
+ const choices={'/':'Homepage','/#services':'Research','/#about':'About section','/#features':'Features','/#showcase':'Gallery','/#pricing':'Robot','/about-us':'About us','/humorphic':'Lab','/humorphic#anatomy':'Anatomy','/humorphic#challenges':'Challenges','/humorphic#journey':'Journey','/humorphic#our-work':'Our work','/humorphic#stats':'Stats & team','/humorphic#tech-stack':'Technology'};
+ for(const [path,name] of Object.entries(choices))$('#page').add(new Option(name,path));
+ $('#page').value=source;
+ const load=()=>{source=$('#page').value;const u=new URL(source,base);$('#live').href=u.href;u.search='preview=1';$('#site').src=u.href};
+ $('#page').onchange=load;load();
+ const mode=()=>{$('#mode').textContent=selecting?'Edit · switch to Browse':'Browse · switch to Edit';preview()};
+ $('#mode').onclick=()=>{selecting=!selecting;mode()};mode();
+ $('#size').onclick=e=>{const f=$('#site');f.style.maxWidth=f.style.maxWidth?'':'390px';e.target.textContent=f.style.maxWidth?'Full preview':'Phone preview'};
+}
+window.addEventListener('message',e=>{
+ if(e.origin!==base||e.source!==$('#site')?.contentWindow)return;
+ if(e.data.kind==='ready')preview();
+ if(e.data.kind==='selection')edit(e.data.options,0);
+});
+function edit(options,index){
+ const field=options[index],box=$('#fields');
+ const found=data.edits.find(x=>x.scope===field.scope&&x.type===field.type&&x.from===field.from);
+ field.to=found?.to??field.from;
+ box.innerHTML='<div class="badge">'+esc(field.scope)+'</div><h2>Edit '+field.type+'</h2>';
+ if(options.length>1)options.forEach((option,i)=>{const b=document.createElement('button');b.className='choice'+(index===i?' on':'');b.textContent=option.type+' · '+option.to;b.onclick=()=>edit(options,i);box.append(b)});
+ const apply=value=>{
+   if(!value.trim())return notify('Enter a value.');
+   if(field.type==='link'&&!/^(https:\/\/|\/(?!\/)|#)/.test(value))return notify('Use HTTPS, a /path or a #section.');
+   data.edits=data.edits.filter(x=>x!==found);
+   if(value!==field.from)data.edits.push({...field,to:value.trim()});
+   changed();edit(options,index);
+ };
+ if(field.type==='image'){
+   const image=document.createElement('img');image.className='tile';image.src=new URL(field.to,base);box.append(image);picker(box,'image',apply);
+ }else{
+   const input=document.createElement('textarea');input.value=field.to;box.append(input);button(box,'Apply to draft',()=>apply(input.value),'primary');
+ }
+ if(found)button(box,'Reset',()=>apply(field.from));
+}
+function button(parent,label,click,cls=''){
+ const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=click;parent.append(b);return b;
+}
+function picker(parent,kind,save){
+ const input=document.createElement('input');input.type='file';input.className='upload';
+ input.accept=kind==='models'?'.glb':'.png,.jpg,.jpeg,.gif,.webp'+(kind==='gallery'?',.mp4,.webm':'');
+ input.onchange=async()=>{
+  const file=input.files[0];if(!file)return;
+  if(file.size>33554432)return notify('Maximum file size is 32 MiB.');
+  input.disabled=true;notify('Uploading…');
+  try{const result=await api('upload',file);if(!matches(kind,result.url))throw Error('Incompatible media type');save(result.url);notify('Uploaded. Publish to show it on the site.')}
+  finally{input.disabled=false}
+ };
+ parent.append(input);
+ button(parent,'Choose from library',()=>{const modal=$('#library');modal.showModal();browse(modal,false,kind,url=>{modal.close();save(url)})});
+}
+function matches(kind,url){return kind==='models'?url.endsWith('.glb'):kind==='gallery'?!url.endsWith('.glb'):/\.(jpeg|webp|gif|png)$/.test(url)}
+function cards(kind){
+ const items=data[kind],people=kind==='members',models=kind==='models';
+ const desc=people?'Edit profiles and directory details. Profiles with photos also appear in the homepage carousel.':models?'Upload self-contained GLB 2.0 models. The interactive viewer appears below the anatomy diagram.':'Add images or videos below Our work. Replace existing homepage images in Pages.';
+ work.innerHTML='<div class="card bar"><h2>'+tab+'</h2><p>'+desc+' Uploads are accessible by URL. Use public material only. Maximum 32 MiB per file.</p><div class="row" id="actions"></div></div><div class="grid" id="items"></div>';
+ button($('#actions'),people?'Add member':models?'Add model':'Add media',()=>{
+  items.unshift(people?{id:crypto.randomUUID(),name:'',title:'',teams:[],bio:'',images:[]}:{title:'',url:''});changed();render();
+ },'primary');
+ if(people){
+  const search=document.createElement('input');search.placeholder='Find a member';
+  search.oninput=()=>Array.from($('#items').children).forEach((el,i)=>el.hidden=!items[i].name.toLowerCase().includes(search.value.toLowerCase()));$('#actions').append(search);
+ }
+ items.forEach((item,i)=>{
+  const box=document.createElement('article');box.className='card';$('#items').append(box);
+  const controls=document.createElement('div');controls.className='row';box.append(controls);
+  for(const d of [-1,1])if(items[i+d])button(controls,d===1?'↓':'↑',()=>{[items[i],items[i+d]]=[items[i+d],items[i]];changed();render()});
+  button(controls,'Remove',()=>{if(confirm('Remove this entry from the draft?')){items.splice(i,1);changed();render()}},'danger push');
+  function field(name,label,area=false){
+   const el=document.createElement('label');el.textContent=label;
+   const input=document.createElement(area?'textarea':'input');input.value=name==='teams'?item.teams.join(', '):item[name]||'';
+   input.oninput=()=>{item[name]=name==='teams'?input.value.split(',').map(x=>x.trim()).filter(Boolean):input.value;changed()};
+   el.append(input);box.append(el);
+  }
+  if(people)field('name','Name');
+  field('title',people?'Role':'Title');
+  if(people){field('teams','Teams, separated by commas');field('bio','Biography',true);field('linkedin','LinkedIn URL');field('github','GitHub URL')}
+  const photos=document.createElement('div');box.append(photos);
+  function show(){
+   photos.replaceChildren();
+   const files=people?item.images:[item];
+   files.forEach((file,j)=>{
+    if(!file.url)return;
+    const el=document.createElement(models?'a':/\.(mp4|webm)$/.test(file.url)?'video':'img');
+    if(models){el.href=base+file.url;el.textContent='Download GLB';el.target='_blank'}
+    else{el.className='tile';el.src=new URL(file.url,base);el.controls=true;el.loading='lazy'}
+    photos.append(el);
+    if(people){
+     if(j)button(photos,'Make primary',()=>{files.unshift(...files.splice(j,1));show();changed()});
+     button(photos,'Remove photo',()=>{files.splice(j,1);show();changed()});
+    }
+   });
+  }
+  show();picker(box,kind,url=>{if(people)item.images.unshift({url,filename:url.split('/').pop(),updatedAt:Date.now()});else item.url=url;show();changed()});
+ });
+}
+async function browse(box,history,kind,select){
+ box.innerHTML='<div class="card bar"><h2>'+(history?'Published revisions':'Uploaded files')+'</h2><p>'+(history?'Restore a previous version as a draft, then publish it to make it live.':'Files have public URLs. Removing a gallery entry does not delete the stored file.')+'</p></div>';
+ if(select)button(box.firstChild,'Close',()=>box.close());
+ const grid=document.createElement('div');grid.className='grid';box.append(grid);
+ async function more(cursor){
+  const result=await api('list',{history,cursor});
+  for(const file of result.items){
+   const url='/cms/'+file.key;
+   if(kind&&!matches(kind,url))continue;
+   const item=document.createElement('article');item.className='card';grid.append(item);
+   if(history){
+    item.textContent='Saved before '+new Date(file.date).toLocaleString()+' ';
+    button(item,'Restore draft',async()=>{if(confirm('Replace your draft with this revision?')){data=(await api('read',{key:file.key})).data;changed();tab='Pages';render()}});
+   }else{
+    if(matches('image',url)){const img=document.createElement('img');img.src=base+url;img.className='tile';img.loading='lazy';item.append(img)}
+    const p=document.createElement('p');try{p.textContent=decodeURIComponent(decodeURIComponent(file.name))}catch{p.textContent=file.key}item.append(p);
+    if(select)button(item,'Select',()=>select(url));else button(item,'Copy URL',async()=>{await navigator.clipboard.writeText(base+url);notify('Copied')});
+   }
+  }
+  if(result.cursor)button(box,'Load more',e=>{e.target.remove();more(result.cursor)});
+  else if(!grid.children.length)grid.textContent='Nothing here yet.';
+ }
+ await more();
+}
+function changes(){
+ work.className='';
+ work.innerHTML='<div class="card bar"><h2>Page overrides</h2><p>Reset any replacement to the version included in the site build.</p></div>';
+ data.edits.forEach((entry,index)=>{
+  const box=document.createElement('article');box.className='card bar';
+  box.innerHTML='<strong>'+esc(entry.scope)+'</strong><p>'+esc(entry.from)+' → '+esc(entry.to)+'</p>';
+  button(box,'Reset',()=>{data.edits.splice(index,1);changed();render()});work.append(box);
+ });
+}
+initial();
+</script></body></html>

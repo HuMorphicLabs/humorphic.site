@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { tsImport } from 'tsx/esm/api';
@@ -10,9 +10,15 @@ execFileSync(process.execPath, [require.resolve('next/dist/bin/next'), 'build'],
   env: { ...process.env, CLOUDFLARE_BUILD: '1', NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || '/api/v1' },
 });
 copyFileSync('out/gradia/index.html', 'out/index.html');
+for (const file of ['out/index.html','out/gradia/index.html']) {
+  const html = readFileSync(file, 'utf8');
+  writeFileSync(file, html.replace('</head>', '<script src="/content.js" defer></script></head>'));
+}
 
 const { getMembersCatalogue, resolveMemberImageFile } = await tsImport('./src/lib/membersCatalogue.ts', import.meta.url);
 const members = await getMembersCatalogue();
+const { MEMBERSHIP_DIRECTORY } = await tsImport('./src/config/teamData.ts',import.meta.url);
+writeFileSync('out/directory.json', JSON.stringify(MEMBERSHIP_DIRECTORY));
 const images = members.flatMap(member => member.images);
 mkdirSync('out/lab-members', { recursive: true });
 for (const image of images) {

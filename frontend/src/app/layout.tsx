@@ -22,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {createElement('lab-footer')}
         <Script src="/site-shell.js" />
         <Script src="/lab-ui.js" />
+        <Script src="/content.js" />
       </body>
     </html>
   );
