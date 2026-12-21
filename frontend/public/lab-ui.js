@@ -45,4 +45,3 @@ function checkContact() {
 }
 window.addEventListener('hashchange', checkContact);
 checkContact();
-
