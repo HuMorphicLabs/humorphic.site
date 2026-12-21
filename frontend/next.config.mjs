@@ -3,14 +3,18 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const cloudflare = process.env.CLOUDFLARE_BUILD === "1";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: __dirname,
-  output: process.env.DOCKER_BUILD ? "standalone" : undefined,
+  // The two filesystem-backed route.ts handlers are exported by build-cloudflare.mjs.
+  ...(cloudflare ? { pageExtensions: ['tsx', 'jsx', 'js'] } : {}),
+  output: cloudflare ? "export" : process.env.DOCKER_BUILD ? "standalone" : undefined,
   reactStrictMode: true,
   transpilePackages: ["three"],
   images: {
+    unoptimized: cloudflare,
     remotePatterns: [
       {
         protocol: "http",
@@ -22,7 +26,7 @@ const nextConfig = {
       },
     ],
   },
-  async rewrites() {
+  rewrites: cloudflare ? undefined : async function rewrites() {
     return [
       // Serve the standalone template outside the app's shared navbar and CSS.
       { source: "/", destination: "/gradia/index.html" },
