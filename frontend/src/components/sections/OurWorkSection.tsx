@@ -375,10 +375,10 @@ export function OurWorkSection() {
                         openLightbox(index);
                       }
                     }}
-                    className={`group relative flex-shrink-0 w-[275px] sm:w-[315px] lg:w-[335px] h-[440px] sm:h-[480px] snap-center rounded-2xl overflow-hidden border bg-[#041019] transition-all duration-300 cursor-pointer ${
+                    className={`group relative flex-shrink-0 w-[275px] sm:w-[315px] lg:w-[335px] h-[440px] sm:h-[480px] snap-center rounded-2xl overflow-hidden border bg-gradient-to-b from-[#FFF9F2] to-[#F3E6D5] transition-all duration-300 cursor-pointer ${
                       isSelected
-                        ? 'border-[#97D7FF]/80 shadow-[0_14px_40px_rgba(8,98,136,0.45)]'
-                        : 'border-cyber-border/80 hover:border-[#97D7FF]/75 shadow-card hover:shadow-glow-sky'
+                        ? 'border-[#D45060] shadow-[0_16px_40px_-10px_rgba(212,80,96,0.32)]'
+                        : 'border-[#D45060]/35 hover:border-[#D45060] shadow-[0_10px_28px_-10px_rgba(128,0,32,0.16)] hover:shadow-[0_16px_36px_-10px_rgba(212,80,96,0.28)]'
                     }`}
                   >
                     {/* Ambient Blurred Photo Backdrop */}
@@ -387,55 +387,61 @@ export function OurWorkSection() {
                       alt=""
                       aria-hidden="true"
                       draggable={false}
-                      className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-30 scale-125 pointer-events-none"
+                      className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-20 saturate-125 scale-125 pointer-events-none"
                     />
 
-                    {/* Main Unstretched Prototype Photo with Smooth Hover Zoom */}
-                    <div className="relative z-10 w-full h-full flex items-center justify-center p-2.5">
+                    {/* Main Unstretched Prototype Photo with Balanced Color Grading & Hover Zoom */}
+                    <div className="relative z-10 w-full h-full flex items-center justify-center p-3">
                       <img
                         src={photo.image}
                         alt={photo.title}
                         loading="lazy"
                         draggable={false}
-                        className="max-h-full max-w-full object-contain rounded-xl group-hover:scale-110 transition-transform duration-700 ease-out"
+                        className="max-h-full max-w-full object-contain rounded-xl shadow-[0_12px_30px_-8px_rgba(128,0,32,0.25)] brightness-[1.06] contrast-[1.08] saturate-[1.15] group-hover:brightness-[1.09] group-hover:saturate-[1.22] group-hover:scale-110 transition-all duration-700 ease-out"
                       />
                     </div>
 
-                    {/* Cinematic Gradient Overlay */}
-                    <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#05131D] via-[#05131D]/35 to-black/35 opacity-85 group-hover:opacity-95 transition-opacity duration-300 pointer-events-none" />
+                    {/* Subtle Warm-Rose Harmonic Tint */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 z-15 bg-gradient-to-tr from-[#D45060]/10 via-transparent to-[#FFF9F2]/15 mix-blend-soft-light pointer-events-none"
+                    />
+
+                    {/* Soft Light-Themed Frosted Bottom Scrim (keeps upper hardware photo bright & crisp) */}
+                    <div className="absolute inset-x-0 bottom-0 h-56 z-20 bg-gradient-to-t from-[#FFF9F2] via-[#F3E6D5]/92 to-transparent opacity-95 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
                     {/* Top Reel Badges */}
                     <div className="absolute top-3.5 left-3.5 right-3.5 z-30 flex items-center justify-between gap-2 pointer-events-none">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#05131D]/85 border border-[#97D7FF]/50 text-[10px] font-mono text-[#FFEFC4] backdrop-blur-md shadow-md">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#97D7FF] animate-pulse" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF9F2]/92 border border-[#D45060]/45 text-[10px] font-mono font-semibold text-[#800020] backdrop-blur-md shadow-sm">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#D45060] animate-pulse" />
                         {photo.categoryLabel}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-200 bg-[#05131D]/80 border border-white/15 px-2 py-0.5 rounded-md backdrop-blur-md">
+                      <span className="text-[10px] font-mono font-semibold text-[#800020] bg-[#FFF9F2]/90 border border-[#D45060]/35 px-2 py-0.5 rounded-md backdrop-blur-md shadow-sm">
                         0{index + 1} / 0{filteredPhotos.length}
                       </span>
                     </div>
 
                     {/* Bottom Reel Info & Hover Fade-In Overlay */}
-                    <div className="absolute inset-x-0 bottom-0 z-30 p-5 flex flex-col justify-end space-y-2.5">
-                      <div className="flex items-center justify-between text-[10px] font-mono text-[#97D7FF]">
+                    <div className="absolute inset-x-0 bottom-0 z-30 p-5 flex flex-col justify-end space-y-2">
+                      <div className="flex items-center justify-between text-[10px] font-mono text-[#D45060] font-semibold">
                         <span>{photo.tag}</span>
-                        <span className="text-slate-300">{photo.date}</span>
+                        <span className="text-[#800020]/75">{photo.date}</span>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-display font-bold text-white group-hover:text-[#FFEFC4] transition-colors leading-snug line-clamp-2">
+                      <h3 className="text-base sm:text-lg font-display font-bold text-[#800020] group-hover:text-[#D45060] transition-colors leading-snug line-clamp-2">
                         {photo.title}
                       </h3>
 
-                      <p className="text-xs text-slate-300/90 leading-relaxed line-clamp-2 opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                      <p className="text-xs text-[#800020]/85 leading-relaxed line-clamp-2 opacity-90 group-hover:opacity-100 transition-opacity duration-300">
                         {photo.description}
                       </p>
 
                       {/* Hover Reveal Action Bar */}
-                      <div className="pt-1 flex items-center justify-between opacity-85 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
-                        <span className="text-[10px] font-mono text-[#FFEFC4] tracking-wider uppercase">
+                      <div className="pt-1 flex items-center justify-between opacity-90 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
+                        <span className="text-[10px] font-mono text-[#D45060] tracking-wider uppercase font-bold">
                           CLICK TO INSPECT CAPTURE
                         </span>
-                        <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-[#086288]/90 border border-[#97D7FF]/70 text-white group-hover:scale-110 transition-transform shadow-glow-sky">
+                        <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-[#D45060] border border-[#FFF9F2]/80 text-[#FFF9F2] group-hover:scale-110 transition-transform shadow-[0_4px_14px_rgba(212,80,96,0.4)]">
                           <Maximize2 className="h-3.5 w-3.5" />
                         </span>
                       </div>

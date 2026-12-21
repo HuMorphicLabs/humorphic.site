@@ -44,7 +44,11 @@ export function JourneySection() {
             onClick={() => setIsExpanded((prev) => !prev)}
             whileHover={{ scale: 1.04, y: -2 }}
             whileTap={{ scale: 0.96 }}
-            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#97D7FF]/50 bg-cyber-card/90 backdrop-blur-xl text-xs font-mono font-semibold tracking-wider text-[#97D7FF] hover:border-[#FFEFC4] hover:text-[#FFEFC4] shadow-glow-sky transition-colors cursor-pointer"
+            className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border backdrop-blur-xl text-xs font-mono font-semibold tracking-wider transition-all duration-300 cursor-pointer ${
+              isExpanded
+                ? 'bg-gradient-to-r from-[#D45060] to-[#800020] border-[#D45060] text-[#FFF9F2] shadow-[0_8px_24px_-4px_rgba(212,80,96,0.45)]'
+                : 'bg-gradient-to-r from-[#FFF9F2] to-[#F3E6D5] border-[#D45060]/50 text-[#800020] hover:border-[#D45060] hover:text-[#D45060] shadow-[0_6px_20px_-4px_rgba(128,0,32,0.16)]'
+            }`}
           >
             {isExpanded ? (
               <>
@@ -53,9 +57,9 @@ export function JourneySection() {
               </>
             ) : (
               <>
-                <Layers className="h-4 w-4 animate-pulse" />
+                <Layers className="h-4 w-4 animate-pulse text-[#D45060]" />
                 <span>CLICK TO EXPAND ALL {TIMELINE_MILESTONES.length} PHASES</span>
-                <Sparkles className="h-3.5 w-3.5 text-[#FFEFC4]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#D45060]" />
               </>
             )}
           </motion.button>
@@ -85,7 +89,7 @@ export function JourneySection() {
               >
                 {/* Ambient glow under the stacked deck */}
                 <div
-                  className={`absolute -inset-4 rounded-3xl bg-[#086288]/25 blur-2xl transition-opacity duration-500 pointer-events-none ${
+                  className={`absolute -inset-4 rounded-3xl bg-[#D45060]/20 blur-2xl transition-opacity duration-500 pointer-events-none ${
                     isStackHovered ? 'opacity-90' : 'opacity-50'
                   }`}
                 />
@@ -124,48 +128,48 @@ export function JourneySection() {
                         zIndex: offset.zIndex,
                         transformOrigin: 'center center',
                       }}
-                      className={`absolute inset-0 rounded-2xl border p-6 flex flex-col justify-between backdrop-blur-xl transition-colors duration-300 ${
+                      className={`absolute inset-0 rounded-2xl border p-6 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 ${
                         isTopCard
-                          ? 'bg-cyber-card/95 border-[#97D7FF]/70 shadow-glow-sky'
-                          : 'bg-cyber-card/85 border-cyber-border/90 shadow-card'
+                          ? 'bg-gradient-to-br from-[#FFF9F2] via-[#FFF9F2] to-[#F3E6D5] border-[#D45060]/60 shadow-[0_18px_40px_-12px_rgba(128,0,32,0.18),0_0_24px_rgba(212,80,96,0.14)]'
+                          : 'bg-gradient-to-br from-[#F3E6D5] to-[#FFF9F2] border-[#D45060]/30 shadow-[0_12px_28px_-10px_rgba(128,0,32,0.12)]'
                       }`}
                     >
                       {/* Subtle corner accents */}
-                      <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-[#97D7FF]/50 rounded-tl-sm pointer-events-none" />
-                      <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-[#97D7FF]/50 rounded-br-sm pointer-events-none" />
+                      <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-[#D45060]/50 rounded-tl-sm pointer-events-none" />
+                      <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-[#D45060]/50 rounded-br-sm pointer-events-none" />
 
                       <div>
                         <div className="flex items-center justify-between mb-4">
-                          <div className="h-10 w-10 rounded-lg bg-cyber-bg border border-[#97D7FF]/50 flex items-center justify-center font-display font-black text-sm text-[#97D7FF] shadow-glow-sky">
+                          <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[#D45060] to-[#800020] border border-[#D45060]/40 flex items-center justify-center font-display font-black text-sm text-[#FFF9F2] shadow-[0_4px_14px_rgba(212,80,96,0.35)]">
                             0{item.step}
                           </div>
-                          <span className="text-[10px] font-mono text-slate-300 bg-cyber-bg/70 px-2.5 py-1 rounded-full border border-white/10">
+                          <span className="text-[10px] font-mono text-[#800020] bg-[#FFF9F2]/90 px-2.5 py-1 rounded-full border border-[#D45060]/30">
                             {isTopCard ? `${TIMELINE_MILESTONES.length} PHASES STACKED` : item.phase}
                           </span>
                         </div>
 
-                        <h3 className="text-xl font-display font-bold text-white mb-2">
+                        <h3 className="text-xl font-display font-bold text-[#800020] mb-2">
                           {item.title}
                         </h3>
 
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
+                        <p className="text-xs sm:text-sm text-[#800020]/85 leading-relaxed line-clamp-3">
                           {item.desc}
                         </p>
                       </div>
 
-                      <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+                      <div className="pt-4 mt-4 border-t border-[#D45060]/20 flex items-center justify-between text-[11px] font-mono">
                         {isTopCard ? (
-                          <span className="inline-flex items-center gap-1.5 text-[#FFEFC4] font-bold animate-pulse">
-                            <MousePointerClick className="h-3.5 w-3.5 text-[#97D7FF]" />
+                          <span className="inline-flex items-center gap-1.5 text-[#D45060] font-bold animate-pulse">
+                            <MousePointerClick className="h-3.5 w-3.5 text-[#D45060]" />
                             CLICK TO SPREAD CARDS
                           </span>
                         ) : (
-                          <span className="flex items-center gap-1.5 text-emerald-400">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                          <span className="flex items-center gap-1.5 text-[#800020]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#D45060]" />
                             COMPLETED
                           </span>
                         )}
-                        <span className="text-slate-400">REV.V5</span>
+                        <span className="text-[#800020]/65">REV.V5</span>
                       </div>
                     </motion.div>
                   );
@@ -206,37 +210,37 @@ export function JourneySection() {
                       stiffness: 260,
                       damping: 22,
                     }}
-                    className="relative rounded-xl border border-cyber-border/80 bg-cyber-card/85 p-6 flex flex-col justify-between backdrop-blur-xl group hover:border-[#97D7FF]/75 hover:shadow-glow-sky transition-colors duration-300 will-change-transform"
+                    className="relative rounded-xl border border-[#D45060]/35 bg-gradient-to-br from-[#FFF9F2] via-[#FFF9F2] to-[#F3E6D5] p-6 flex flex-col justify-between backdrop-blur-xl group hover:border-[#D45060] shadow-[0_10px_28px_-10px_rgba(128,0,32,0.12)] hover:shadow-[0_18px_38px_-10px_rgba(212,80,96,0.28)] transition-all duration-300 will-change-transform"
                   >
                     {/* Subtle corner accents */}
-                    <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#97D7FF]/40 rounded-tl-sm pointer-events-none" />
-                    <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#97D7FF]/40 rounded-br-sm pointer-events-none" />
+                    <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#D45060]/45 rounded-tl-sm pointer-events-none" />
+                    <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#D45060]/45 rounded-br-sm pointer-events-none" />
 
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <div className="h-9 w-9 rounded-lg bg-cyber-bg border border-[#97D7FF]/40 flex items-center justify-center font-display font-black text-sm text-[#97D7FF] group-hover:scale-110 transition-transform shadow-glow-sky">
+                        <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-[#D45060] to-[#800020] border border-[#D45060]/40 flex items-center justify-center font-display font-black text-sm text-[#FFF9F2] group-hover:scale-110 transition-transform shadow-[0_4px_12px_rgba(212,80,96,0.3)]">
                           0{item.step}
                         </div>
-                        <span className="text-[10px] font-mono text-slate-400">
+                        <span className="text-[10px] font-mono text-[#800020]/75 bg-[#F3E6D5]/80 px-2 py-0.5 rounded-full border border-[#D45060]/20">
                           {item.phase}
                         </span>
                       </div>
 
-                      <h3 className="text-lg font-display font-bold text-white mb-2 group-hover:text-[#FFEFC4] transition-colors">
+                      <h3 className="text-lg font-display font-bold text-[#800020] mb-2 group-hover:text-[#D45060] transition-colors">
                         {item.title}
                       </h3>
 
-                      <p className="text-xs text-slate-400 leading-relaxed">
+                      <p className="text-xs text-[#800020]/80 leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-emerald-400">
-                      <span className="flex items-center gap-1.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <div className="pt-4 mt-4 border-t border-[#D45060]/20 flex items-center justify-between text-[11px] font-mono text-[#D45060]">
+                      <span className="flex items-center gap-1.5 font-semibold">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#D45060]" />
                         COMPLETED
                       </span>
-                      <span className="text-slate-500">REV.V5</span>
+                      <span className="text-[#800020]/65">REV.V5</span>
                     </div>
                   </motion.div>
                 ))}
