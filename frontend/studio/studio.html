@@ -71,22 +71,36 @@ function render(){
 }
 function preview(){
  const frame=$('iframe#site');
- if(frame)frame.contentWindow.postMessage({kind:'draft',data,selecting},base);
+ if(frame?.dataset.ready)frame.contentWindow.postMessage({kind:'draft',data,selecting},base);
 }
 function pages(){
  work.innerHTML='<div class="row bar"><select id="page"></select><button id="mode"></button><button id="size">Phone preview</button><a class="btn push" target="_blank" rel="noopener" id="live">Open live ↗</a></div><div class="layout"><div class="frame"><iframe title="Production preview" id="site"></iframe></div><aside id="fields" class="card"><h2>Edit the page</h2><p>Select text, an image or a link in the preview. Matching copies in the same section update together.</p><p>Switch to Browse to open menus and expand cards. Switch back to Edit to select content.</p></aside></div>';
  const choices={'/':'Homepage','/#services':'Research','/#about':'About section','/#features':'Features','/#showcase':'Gallery','/#pricing':'Robot','/about-us':'About us','/humorphic':'Lab','/humorphic#anatomy':'Anatomy','/humorphic#challenges':'Challenges','/humorphic#journey':'Journey','/humorphic#our-work':'Our work','/humorphic#stats':'Stats & team','/humorphic#tech-stack':'Technology'};
  for(const [path,name] of Object.entries(choices))$('#page').add(new Option(name,path));
  $('#page').value=source;
- const load=()=>{source=$('#page').value;const u=new URL(source,base);$('#live').href=u.href;u.search='preview=1';$('#site').src=u.href};
+ const load=()=>{
+   source=$('#page').value;const u=new URL(source,base);$('#live').href=u.href;
+   u.search='preview=1&view='+Date.now();
+   const frame=$('#site');
+   delete frame.dataset.ready;
+   frame.style.pointerEvents='none';
+   $('#mode').textContent='Connecting preview…';$('#mode').disabled=true;
+   frame.src=u.href;
+   setTimeout(()=>{if(frame.isConnected&&!frame.dataset.ready)notify('Preview still loading. Check the connection or reload Pages.')},18000);
+ };
  $('#page').onchange=load;load();
  const mode=()=>{$('#mode').textContent=selecting?'Edit · switch to Browse':'Browse · switch to Edit';preview()};
- $('#mode').onclick=()=>{selecting=!selecting;mode()};mode();
+ $('#mode').onclick=()=>{selecting=!selecting;mode()};
  $('#size').onclick=e=>{const f=$('#site');f.style.maxWidth=f.style.maxWidth?'':'390px';e.target.textContent=f.style.maxWidth?'Full preview':'Phone preview'};
 }
 window.addEventListener('message',e=>{
  if(e.origin!==base||e.source!==$('#site')?.contentWindow)return;
- if(e.data.kind==='ready')preview();
+ if(e.data.kind==='ready'){
+   $('#site').dataset.ready='yes';$('#site').style.pointerEvents='auto';
+   $('#mode').disabled=false;
+   $('#mode').textContent=selecting?'Edit · switch to Browse':'Browse · switch to Edit';
+   preview();
+ }
  if(e.data.kind==='selection')edit(e.data.options,0);
 });
 function edit(options,index){
