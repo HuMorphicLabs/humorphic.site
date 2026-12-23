@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { FeaturesSection } from '@/components/sections/FeaturesSection';
-import { AnatomyHUDSection } from '@/components/sections/AnatomyHUDSection';
+import Xerxes from '@/components/sections/Xerxes';
 import { ChallengesSection } from '@/components/sections/ChallengesSection';
 import { JourneySection } from '@/components/sections/JourneySection';
 import { OurWorkSection } from '@/components/sections/OurWorkSection';
@@ -12,7 +12,6 @@ import { TechStackSection } from '@/components/sections/TechStackSection';
 const Viewer = dynamic(() => import('@/components/3d/ModelViewer').then(m => m.ModelViewer), { ssr: false });
 
 export default function LabPage() {
-  const [part, setPart] = useState('head');
   const [models, setModels] = useState<{title:string; url:string}[]>([]);
   const [active, setActive] = useState(0);
   useEffect(() => {
@@ -36,7 +35,7 @@ export default function LabPage() {
         </nav>
       </div>
       <FeaturesSection />
-      <AnatomyHUDSection selectedPart={part} onSelectPart={setPart} />
+      <Xerxes />
       {!!models.length && <section id="anatomy-models" className="px-6 text-center">
         <h2>3D anatomy</h2>
         <div className="flex justify-center flex-wrap gap-3 my-6">{models.map((m,i)=>
