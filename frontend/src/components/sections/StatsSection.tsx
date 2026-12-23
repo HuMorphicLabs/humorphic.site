@@ -423,7 +423,7 @@ export function StatsSection() {
                   {/* 18 Members Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {filteredMembers.map((member) => (
-                      <div
+                      <a href={"/members?id="+encodeURIComponent(member.id)}
                         key={member.id}
                         className="relative rounded-xl border border-[#F4AC06]/20 bg-gradient-to-b from-[#03071E] via-[#04081f] to-[#03071E] p-5 flex flex-col justify-between tm-card-glow hover:border-[#FFBA08]/60 hover:-translate-y-1 transition-all duration-300 group"
                       >
@@ -498,7 +498,7 @@ export function StatsSection() {
                             ACTIVE
                           </span>
                         </div>
-                      </div>
+                      </a>
                     ))}
                   </div>
 

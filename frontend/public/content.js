@@ -57,6 +57,15 @@
     }
   }
   function apply(data){
+    if(Array.isArray(data.members)){
+      const members=data.members.map(m=>{
+        const title=m.title || m.designation || 'Member';
+        const rank=/\bfounder\b/i.test(title) || m.isClubLead ? 0 :
+          /\b(lead|leader|head|president)\b/i.test(title) || m.isTeamLead ? 1 : 2;
+        return {...m,title,rank,images:m.images || [],initials:m.name.trim().split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase()};
+      }).sort((a,b)=>a.rank-b.rank);
+      data={...data,members};
+    }
     content=data;
     window.labContent=data;
     if(data.members)window.TEAM_CAROUSEL_MEMBERS=data.members.map(m=>({...m,role:m.title,cardImage:m.images[0]?.url,originalImage:m.images[0]?.url}));
@@ -98,7 +107,19 @@
         if(options.length)send({kind:'selection',options:options.slice(0,20)});
       },true);
       send({kind:'ready'});
-    }else fetch('/cms/content',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(apply).catch(()=>{});
+    }else {
+      const data=await fetch('/cms/content',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+      if(!data.members && (location.pathname.startsWith('/members') || location.pathname==='/' || location.pathname.startsWith('/humorphic'))){
+        try{
+          const [list,photos]=await Promise.all(['/directory.json','/lab-members/catalogue'].map(path=>fetch(path).then(r=>r.json())));
+          data.members=list.map(m=>{
+            const match=photos.members.find(p=>p.name===m.name);
+            return {...m,title:m.isClubLead?'Founder':match?.title || m.designation,images:match?.images || []};
+          });
+        }catch{}
+      }
+      apply(data);
+    }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
