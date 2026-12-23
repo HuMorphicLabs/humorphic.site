@@ -153,16 +153,24 @@ class LabCatalogue extends HTMLElement {
     this.observer=new IntersectionObserver(([entry])=>{
       if(entry.isIntersecting && !this.visible)this.cards?.[this.index]?.visit();
       this.visible=entry.isIntersecting;
+      this.schedule();
     });
     this.observer.observe(this);
-    this.timer=setInterval(()=>{
-      if(this.visible && !document.hidden && !this.matches(':hover,:focus-within') &&
-        !matchMedia('(prefers-reduced-motion: reduce)').matches)this.step(1);
-    },6000);
     document.addEventListener('lab-content',this.refresh);
     this.refresh();
   }
+  schedule(){
+    clearTimeout(this.timer);
+    if(!this.visible)return;
+    this.timer=setTimeout(()=>{
+      const paused=document.hidden || this.matches(':has(:focus-visible)') ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(paused || !this.cards || this.cards.length<2)this.schedule();
+      else this.step(1);
+    },6000);
+  }
   step(dir){
+    this.schedule();
     const count=this.cards?.length;
     if(!count || count<2)return;
     this.index=(this.index+dir+count)%count;
@@ -173,7 +181,10 @@ class LabCatalogue extends HTMLElement {
     this.cards.forEach(({link,visit},i)=>{
       let d=(i-this.index+count)%count;
       if(d>count/2)d-=count;
-      link.hidden=Math.abs(d)>2;
+      // Keep the next cards mounted so they can glide in from both edges.
+      link.toggleAttribute('data-away',Math.abs(d)>2);
+      link.inert=Math.abs(d)>2;
+      d=Math.max(-3,Math.min(3,d));
       link.tabIndex=d===0?0:-1;
       link.style.setProperty('--slot',d);
       link.style.setProperty('--depth',Math.abs(d));
@@ -182,7 +193,7 @@ class LabCatalogue extends HTMLElement {
     });
   }
   disconnectedCallback(){
-    clearInterval(this.timer);
+    clearTimeout(this.timer);
     this.observer.disconnect();
     this.visible=false;
     document.removeEventListener('lab-content',this.refresh);
