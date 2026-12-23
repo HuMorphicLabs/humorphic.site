@@ -16,6 +16,10 @@ Choose Pages and select a page. Use Browse to expand a card and Edit to select a
 
 Members with photos appear in the carousel. Media entries appear below Our work. Anatomy accepts self-contained GLB 2.0 meshes without external resources. Files are publicly readable at their generated URLs immediately after upload. Use only public material. Removing an entry does not purge its file or historical revisions.
 
+In Anatomy, choose a main GLB and MP4 or WebM video from the library or upload replacements (32 MiB each). Edit the 13 guide entries, then use Preview draft to try the controls before publishing. Restore original and Reset part affect the draft only. Replacing the main model clears node mappings and keeps descriptions. Additional models are independent.
+
+Mark 1 uses calibrated offsets. Other models use automatic separation based on mesh centers. For selectable parts in a different assembly, enter exact GLB node names in each guide entry, separated by commas. Use separate static meshes for independently moving components. A single fused mesh cannot separate. Video labels are embedded in the recording.
+
 Drafts are held in the open tab. Publish saves one shared version to R2. History restores a previous version as a draft. Publish again to make the rollback live. Concurrent edits are checked against the version loaded when the studio opened.
 
 Run the isolated tests with Node 24 from frontend using `node studio/test.mjs`. They use in-memory storage and never modify production.

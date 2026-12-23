@@ -13,7 +13,7 @@
 <nav id="tabs"></nav><section id="workspace"></section></main><dialog id="library"></dialog><div id="notice" role="status"></div>
 <script>
 const $=s=>document.querySelector(s), base='https://humorphichlabs.club';
-let data,etag,tab='Pages',selecting=true,dirty=false,timeout,source='/',selected,libraryItems=[];
+let pendingUploads=0,anatomyDefaults,data,etag,tab='Pages',selecting=true,dirty=false,timeout,source='/',selected,libraryItems=[];
 const notify=message=>{const n=$('#notice');n.textContent=message;clearTimeout(timeout);timeout=setTimeout(()=>n.textContent='',5500)};
 window.onunhandledrejection=e=>notify(e.reason.message||'Something went wrong');
 const esc=x=>String(x??'').replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
@@ -34,7 +34,11 @@ $('#discard').onclick=()=>{if(confirm('Reload the published version?')){dirty=fa
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
 function changed(){dirty=true;$('#status').textContent='Unpublished draft';preview()}
 $('#publish').onclick=async()=>{
+ if(pendingUploads)return notify('Wait for uploads to finish before publishing.');
  if(!dirty)return notify('No changes yet.');
+ for(const [key,values] of Object.entries(data.anatomy?.parts||{})){
+  if(values.some(v=>!v.trim()))return notify('Complete the name and description for '+anatomyDefaults[key][0]+' in Anatomy.');
+ }
  if(!confirm('Publish this draft to both production domains?'))return;
  $('#publish').disabled=true;
  try{const snapshot=JSON.stringify(data);const res=await api('publish',{data,etag});etag=res.etag;dirty=JSON.stringify(data)!==snapshot;$('#status').textContent=dirty?'Unpublished draft':'Published';notify('Published. Refresh the public page to see changes.')}
@@ -52,7 +56,7 @@ async function initial(){
    }
    return;
  }
- const live=await api('read');etag=live.etag;data=live.data;
+ const live=await api('read');etag=live.etag;data=live.data;anatomyDefaults=live.parts;
  if(!data) data=await api('defaults');
  $('main').hidden=false;render();
 }
@@ -65,7 +69,7 @@ function render(){
  if(tab==='Pages')pages();
  if(tab==='Members')cards('members');
  if(tab==='Media')cards('gallery');
- if(tab==='Anatomy')cards('models');
+ if(tab==='Anatomy')anatomy();
  if(tab==='Library'||tab==='History')browse(work,tab==='History');
  if(tab==='Changes')changes();
 }
@@ -128,22 +132,79 @@ function button(parent,label,click,cls=''){
 }
 function picker(parent,kind,save){
  const input=document.createElement('input');input.type='file';input.className='upload';
- input.accept=kind==='models'?'.glb':'.png,.jpg,.jpeg,.gif,.webp'+(kind==='gallery'?',.mp4,.webm':'');
+ input.accept=kind==='models'?'.glb':kind==='video'?'.mp4,.webm':'.png,.jpg,.jpeg,.gif,.webp'+(kind==='gallery'?',.mp4,.webm':'');
  input.onchange=async()=>{
   const file=input.files[0];if(!file)return;
   if(file.size>33554432)return notify('Maximum file size is 32 MiB.');
-  input.disabled=true;notify('Uploading…');
+  pendingUploads++;input.disabled=true;notify('Uploading…');
   try{const result=await api('upload',file);if(!matches(kind,result.url))throw Error('Incompatible media type');save(result.url);notify('Uploaded. Publish to show it on the site.')}
-  finally{input.disabled=false}
+  finally{pendingUploads--;input.disabled=false}
  };
  parent.append(input);
  button(parent,'Choose from library',()=>{const modal=$('#library');modal.showModal();browse(modal,false,kind,url=>{modal.close();save(url)})});
 }
-function matches(kind,url){return kind==='models'?url.endsWith('.glb'):kind==='gallery'?!url.endsWith('.glb'):/\.(jpeg|webp|gif|png)$/.test(url)}
+function matches(kind,url){return kind==='video'?/\.(mp4|webm)$/.test(url):kind==='models'?url.endsWith('.glb'):kind==='gallery'?!url.endsWith('.glb'):/\.(jpeg|webp|gif|png)$/.test(url)}
+function anatomy(){
+ cards('models');
+ const section=document.createElement('div');
+ section.innerHTML=`<div class="card bar"><div class="row"><h2>Robot anatomy</h2><button id="review" class="primary push">Preview draft</button></div>
+ <p>Replace either file independently. Upload public files up to 32 MiB each. Files are accessible by URL immediately. Publish when ready.</p>
+ <div id="mainMedia" class="grid"></div></div>
+ <div class="card bar"><h2>Assembly guide</h2><p>Edit the labels and descriptions visitors see when they select a part. Labels recorded in the video stay as filmed.</p>
+ <details><summary>Matching parts in a different GLB</summary><p>For a new assembly, enter exact GLB node or group names, separated by commas. Match both sides of a pair in one field. Unmatched meshes move without selecting a guide entry. Use separate meshes for parts that should move independently. Leave mappings blank for the original Xerxes layout.</p></details></div>
+ <div class="grid" id="guide"></div>`;
+ work.prepend(section);
+ $('#review').onclick=()=>{source='/humorphic#anatomy';tab='Pages';selecting=false;render()};
+ const originalDraft=data;
+ const draft=()=>data.anatomy ??= {};
+ for(const [field,kind,title,format,fallback] of [
+  ['model','models','Main 3D model','Self-contained GLB 2.0','/xerxes.glb'],
+  ['video','video','Assembly video','MP4 or WebM','/xerxes.mp4']
+ ]){
+  const card=document.createElement('div');card.className='card';
+  const current=data.anatomy?.[field];
+  card.innerHTML='<h3>'+title+'</h3><p>'+format+'</p><a target="_blank" rel="noopener">Open '+(current?'replacement':'original')+'</a>';
+  card.querySelector('a').href=base+(current || fallback);
+  $('#mainMedia').append(card);
+  picker(card,kind,url=>{
+   if(data!==originalDraft)return;
+   draft()[field]=url;
+   if(field==='model')delete draft().nodes;
+   changed();if(tab==='Anatomy')render();
+  });
+  if(current)button(card,'Restore original',()=>{delete draft()[field];if(field==='model')delete draft().nodes;changed();render()});
+ }
+ for(const [key,original] of Object.entries(anatomyDefaults)){
+  const card=document.createElement('article');card.className='card';
+  card.innerHTML='<div class="badge">'+esc(original[0])+'</div><label>Part name<input maxlength="100"></label><label>Description<textarea maxlength="1600" rows="4"></textarea></label>';
+  const fields=card.querySelectorAll('input,textarea');
+  fields.forEach((el,i)=>{
+   el.value=(data.anatomy?.parts?.[key] || original)[i];
+   el.oninput=()=>{
+    const parts=draft().parts ??= {};
+    parts[key]=Array.from(fields,f=>f.value);
+    changed();
+   };
+  });
+  if(data.anatomy?.model){
+   const label=document.createElement('label');label.textContent='GLB node names (optional)';
+   const input=document.createElement('input');input.maxLength=500;input.placeholder='Left, Right';
+   input.value=data.anatomy.nodes?.[key] || '';
+   input.oninput=()=>{
+    const nodes=draft().nodes ??= {};
+    if(input.value.trim())nodes[key]=input.value.trim();else delete nodes[key];
+    changed();
+   };
+   label.append(input);card.append(label);
+  }
+  button(card,'Reset part',()=>{delete draft().parts?.[key];delete draft().nodes?.[key];changed();render()});
+  $('#guide').append(card);
+ }
+}
 function cards(kind){
  const items=data[kind],people=kind==='members',models=kind==='models';
- const desc=people?'Edit profiles and directory details. Profiles with photos also appear in the homepage carousel.':models?'Upload self-contained GLB 2.0 models. The interactive viewer appears below the anatomy diagram.':'Add images or videos below Our work. Replace existing homepage images in Pages.';
- work.innerHTML='<div class="card bar"><h2>'+tab+'</h2><p>'+desc+' Uploads are accessible by URL. Use public material only. Maximum 32 MiB per file.</p><div class="row" id="actions"></div></div><div class="grid" id="items"></div>';
+ const desc=people?'Edit profiles and directory details. Profiles with photos also appear in the homepage carousel.':models?'Additional models appear below the main viewer.':'Add images or videos below Our work. Replace existing homepage images in Pages.';
+ work.innerHTML='<div class="card bar"><h2>'+(models?'Additional models':tab)+'</h2><p>'+desc+' Uploads are accessible by URL. Use public material only. Maximum 32 MiB per file.</p><div class="row" id="actions"></div></div><div class="grid" id="items"></div>';
  button($('#actions'),people?'Add member':models?'Add model':'Add media',()=>{
   items.unshift(people?{id:crypto.randomUUID(),name:'',title:'',teams:[],bio:'',images:[]}:{title:'',url:''});changed();render();
  },'primary');

@@ -16,9 +16,20 @@ const assemblies: Record<string, [string,number,number,number]> = {
 };
 const ease=(v:number)=>T.MathUtils.smoothstep(v,0,1);
 
-export async function createXerxes(canvas:HTMLCanvasElement){
-  const {scene:cad}=await new GLTFLoader().loadAsync('/xerxes.glb');
+export async function createXerxes(canvas:HTMLCanvasElement,url="/xerxes.glb",nodes:Record<string,string>={}){
+  const {scene:cad}=await new GLTFLoader().loadAsync(url);
   cad.updateMatrixWorld(true);
+  // Keep calibrated offsets for Mark 1. Other exports use their own bounds and hierarchy.
+  const custom=Object.keys(nodes).length>0 || !Object.keys(assemblies).every(id=>cad.getObjectByName(id));
+  const bounds=new T.Box3().setFromObject(cad);
+  const span=bounds.getSize(new T.Vector3()).length();
+  if(!span || !Number.isFinite(span))throw Error('Empty assembly');
+  const normalize=new T.Matrix4().makeScale(.55/span,.55/span,.55/span)
+    .multiply(new T.Matrix4().makeTranslation(...bounds.getCenter(new T.Vector3()).negate().toArray()));
+  const bindings=new Map<string,string>();
+  for(const [key,list] of Object.entries(nodes)){
+    for(const node of list.split(',').map(n=>n.trim()).filter(Boolean))bindings.set(node,key);
+  }
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:false});
   const scene=new T.Scene();
   const camera=new T.OrthographicCamera(-1,1,1,-1,.01,12);
@@ -29,9 +40,26 @@ export async function createXerxes(canvas:HTMLCanvasElement){
     scene.add(light);
   }
   const groups=new Map<string,T.BufferGeometry[]>();
+  const layout=new Map(Object.entries(assemblies));
+  const materials=new Map<string,T.MeshStandardMaterial>();
   cad.traverse(obj=>{
     if(!(obj instanceof T.Mesh))return;
     let owner:T.Object3D|null=obj;
+    if(custom){
+      while(owner && !bindings.has(owner.userData.name) && !bindings.has(owner.name)
+        && !Object.hasOwn(assemblies,owner.name))owner=owner.parent;
+      const id=obj.uuid;
+      const key=owner ? bindings.get(owner.userData.name) || bindings.get(owner.name) || assemblies[owner.name]?.[0] : '';
+      const g=obj.geometry.clone().applyMatrix4(obj.matrixWorld).applyMatrix4(normalize);
+      const center=new T.Box3().setFromObject(owner || obj).getCenter(new T.Vector3()).applyMatrix4(normalize);
+      const offset=center.clone().multiplyScalar(.9).addScaledVector(center.clone().normalize(),.05);
+      layout.set(id,[key || '',offset.x,offset.y,offset.z]);
+      groups.set(id,[g]);
+      const mat=obj.material;
+      materials.set(id,mat.isMeshStandardMaterial ? mat.clone() :
+        new T.MeshStandardMaterial({color:mat.color,map:mat.map,side:T.DoubleSide}));
+      return;
+    }
     while(owner && !assemblies[owner.name])owner=owner.parent;
     if(!owner)return;
     const g=obj.geometry.clone().applyMatrix4(obj.matrixWorld);
@@ -42,11 +70,12 @@ export async function createXerxes(canvas:HTMLCanvasElement){
     if(!groups.has(owner.name))groups.set(owner.name,[]);
     groups.get(owner.name)!.push(g);
   });
+  if(!groups.size){renderer.dispose();throw Error('No mesh found')}
   const parts=Array.from(groups,([id,geos])=>{
-    const [key,x,y,z]=assemblies[id];
-    const geometry=mergeGeometries(geos);
-    geos.forEach(g=>g.dispose());
-    const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({
+    const [key,x,y,z]=layout.get(id)!;
+    const geometry=custom ? geos[0] : mergeGeometries(geos);
+    if(!custom)geos.forEach(g=>g.dispose());
+    const mesh=new T.Mesh(geometry,materials.get(id) || new T.MeshStandardMaterial({
       vertexColors:true,flatShading:true,roughness:.47,metalness:.1,side:T.DoubleSide
     }));
     mesh.name=key;
@@ -68,8 +97,8 @@ export async function createXerxes(canvas:HTMLCanvasElement){
   }
   function draw(progress:number,yaw:number,pitch:number,zoom:number,active=''){
     const p=ease(progress);
-    const center=new T.Vector3(0,-.056+.056*p,0);
-    const height=Math.max(.685+.437*p,(.47+.55*p)/aspect)/zoom;
+    const center=new T.Vector3(0,custom ? 0 : -.056+.056*p,0);
+    const height=custom ? (.64+.62*p)/Math.min(1,aspect)/zoom : Math.max(.685+.437*p,(.47+.55*p)/aspect)/zoom;
     camera.left=-height*aspect/2;camera.right=-camera.left;
     camera.top=height/2;camera.bottom=-camera.top;
     camera.position.setFromSphericalCoords(3,Math.PI/2-pitch,yaw).add(center);
@@ -77,7 +106,7 @@ export async function createXerxes(canvas:HTMLCanvasElement){
     for(const {mesh,guide,offset,key} of parts){
       const delay=['front','back','cover','hands','feet'].includes(key)?0:.13;
       mesh.position.copy(offset).multiplyScalar(ease((progress-delay)/.87));
-      mesh.material.emissive.setHex(active===key?0x582098:0);
+      mesh.material.emissive.setHex(active && active===key?0x582098:0);
       guide.visible=progress>.68;
       guide.material.opacity=.44*ease((progress-.68)/.32);
     }

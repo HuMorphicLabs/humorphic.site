@@ -1,5 +1,6 @@
 import { compareSync, hashSync } from 'bcryptjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
+import parts from '../src/anatomy.json' with {type:'json'};
 import page from './studio.html';
 
 const keys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
@@ -35,7 +36,19 @@ function safeLink(value) {
   try {return new URL(value,'https://humorphichlabs.club').protocol==='https:' && /^(https:\/\/|\/(?!\/)|#)/.test(value)} catch {return false}
 }
 const imagePath = s => typeof s==='string' && /^\/(cms\/media|lab-members\/media|images|gradia|team)\/[^?#]+(\?v=\d+)?$/.test(s) && !s.includes('..');
+function validAnatomy(a) {
+  const record=o=>o && typeof o==='object' && !Array.isArray(o);
+  const media=(path,type)=>path===undefined || (typeof path==='string' &&
+    /^\/cms\/media\/[a-f0-9-]{36}\.[a-z0-9]+$/.test(path) && type.test(path));
+  const fields=(obj,check)=>obj===undefined || (record(obj) &&
+    Object.entries(obj).every(([key,value])=>Object.hasOwn(parts,key) && check(value)));
+  const text=(v,max)=>typeof v==='string' && v.trim().length>0 && v.length<=max;
+  return record(a) && media(a.model,/\.glb$/) && media(a.video,/\.(mp4|webm)$/) &&
+    fields(a.parts,v=>Array.isArray(v) && v.length===2 && text(v[0],100) && text(v[1],1600)) &&
+    fields(a.nodes,v=>text(v,500));
+}
 function valid(data) {
+  if(data.anatomy!==undefined && !validAnatomy(data.anatomy))return false;
   if(!Array.isArray(data.edits)||!Array.isArray(data.members)||!Array.isArray(data.models)) return false;
   if(!data.edits.every(e=>['text','link','image'].includes(e.type)&&typeof e.from==='string'&&e.from&&typeof e.to==='string'&&typeof e.scope==='string'&&
     (e.type==='text'||(e.type==='link'?safeLink(e.to):imagePath(e.to))))) return false;
@@ -101,7 +114,7 @@ async function handle(req,env) {
   if(path==='/read'){
     const key=/^history\/\d+-[a-f0-9-]+$/.test(input.key)?input.key:'live';
     const item=await db.get(key);
-    return json({data:item?await item.json():null,etag:item?.etag||''});
+    return json({parts,data:item?await item.json():null,etag:item?.etag||''});
   }
   if(path==='/publish'){
     if(!valid(input.data)||!input.data.gallery?.every(i=>imagePath(i.url)&&typeof i.title==='string'))return error('Check all fields, media and HTTPS links.');

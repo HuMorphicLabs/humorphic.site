@@ -1,0 +1,54 @@
+{
+  "torso": [
+    "Main body",
+    "The central frame supports the shoulder assemblies and connects the neck to the waist."
+  ],
+  "front": [
+    "Front panel",
+    "The removable front panel closes the torso. Separate it to see the internal partition."
+  ],
+  "back": [
+    "Back cover",
+    "This cover closes the rear opening of the main body. Rotate the model to inspect its mounting points."
+  ],
+  "partition": [
+    "Partition wall",
+    "A divider inside the torso separates the upper compartment from the rest of the body."
+  ],
+  "neck": [
+    "Neck mechanism",
+    "The pitch and roll joints sit above the shoulders. The upper connector provides the mounting point for a head."
+  ],
+  "cover": [
+    "Top cover",
+    "This thin plate sits at the top of the neck mechanism."
+  ],
+  "arms": [
+    "Shoulder drives",
+    "Servo motors, gears and support brackets connect each arm to the main body."
+  ],
+  "hands": [
+    "Forearms and hands",
+    "The lower arm shells and hand pieces fit onto the arm connectors."
+  ],
+  "battery": [
+    "Battery wall",
+    "This divider sits between the battery compartment and the torso."
+  ],
+  "case": [
+    "Battery case",
+    "The tray below the main body provides space for the battery."
+  ],
+  "waist": [
+    "Waist mechanism",
+    "The central coupling and drive gear link the upper frame to the two leg assemblies."
+  ],
+  "legs": [
+    "Leg assemblies",
+    "Each leg combines servo drives and support brackets in a chain of articulated joints."
+  ],
+  "feet": [
+    "Foot plates",
+    "The mirrored foot plates support the robot and connect to the lowest joints of the legs."
+  ]
+}
