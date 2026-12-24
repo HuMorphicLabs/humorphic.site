@@ -83,6 +83,29 @@ window.TEAM_CAROUSEL_MEMBERS = [
 ];
 
 // Keep one persistent card per person. Only the portrait changes on a return visit.
+// Sample the visible crop beneath the caption, including object-position: 50% 20%.
+function matchCaption(link) {
+  const image=link.querySelector('img');
+  const caption=link.querySelector('.mc-info');
+  const w=link.clientWidth,h=link.clientHeight;
+  if(!image?.naturalWidth || !w || !h || image.hidden)return;
+  const scale=Math.max(w/image.naturalWidth,h/image.naturalHeight);
+  const canvas=document.createElement('canvas');
+  canvas.width=24;canvas.height=8;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  ctx.drawImage(image,
+    (caption.offsetLeft+(image.naturalWidth*scale-w)*.5)/scale,
+    (caption.offsetTop+(image.naturalHeight*scale-h)*.2)/scale,
+    caption.offsetWidth/scale,caption.offsetHeight/scale,0,0,24,8);
+  const pixels=ctx.getImageData(0,0,24,8).data;
+  let dark=0;
+  for(let i=0;i<pixels.length;i+=4){
+    if(pixels[i+3]>128 && .213*pixels[i]+.715*pixels[i+1]+.072*pixels[i+2]<145)dark++;
+  }
+  caption.classList.toggle('mc-light',dark>pixels.length/8);
+}
+
 class LabCatalogue extends HTMLElement {
   connectedCallback() {
     this.dataset.studioIgnore = '';
@@ -92,27 +115,33 @@ class LabCatalogue extends HTMLElement {
       if (!members || this.members === members) return;
       this.members = members;
       this.index = 0;
-      this.innerHTML = '<div class="mc-stage"></div><div class="mc-nav"><button aria-label="Previous member">←</button><a href="/members">All members</a><button aria-label="Next member">→</button></div>';
+      this.innerHTML = '<div class="mc-stage"></div><div class="mc-nav"><button aria-label="Previous member"></button><button aria-label="Next member"></button></div>';
+      this.sizes?.disconnect();
+      this.sizes=new ResizeObserver(entries=>entries.forEach(entry=>matchCaption(entry.target)));
       const stage = this.querySelector('.mc-stage');
       this.cards = members.map(member => {
         const link = document.createElement('a');
         link.setAttribute('aria-label','View profile for '+member.name);
         link.href = '/members?id=' + encodeURIComponent(member.id);
-        link.innerHTML = '<span class="mc-initials"></span><div class="mc-info"><small></small><strong></strong><span></span></div>';
+        link.innerHTML = '<span class="mc-initials"></span><div class="mc-info"><strong></strong><span></span></div>';
         link.querySelector('.mc-initials').textContent = member.initials;
-        link.querySelector('small').textContent = ['Founder','Team leader','Member'][member.rank];
         link.querySelector('strong').textContent = member.name;
-        link.querySelector('.mc-info span').textContent = member.title === 'Founder' ? 'HumorPHiC labs' : member.title === 'Team Member' ? member.teams?.[0] || 'HumorPHiC labs' : member.title;
+        link.querySelector('.mc-info span').textContent = member.title;
         const urls = [...new Set(member.images.map(photo=>photo.url))];
         let last = 0, seen = false;
         const img = document.createElement('img');
         img.alt = '';
-        img.onerror = () => img.hidden = true;
+        img.onload = () => matchCaption(link);
+        img.onerror = () => {
+          img.hidden=true;
+          link.querySelector('.mc-info').classList.remove('mc-light');
+        };
         if (urls.length) {
           img.src = urls[0];
           link.prepend(img);
         }
         stage.append(link);
+        if(urls.length)this.sizes.observe(link);
         return {link,visit(){
           if (seen && urls.length>1) {
             last = (last+1+Math.floor(Math.random()*(urls.length-1)))%urls.length;
@@ -122,9 +151,9 @@ class LabCatalogue extends HTMLElement {
           seen=true;
         }};
       });
-      this.querySelector('.mc-nav a').textContent = 'All members ('+members.length+')';
       this.querySelectorAll('button').forEach((btn,i)=>{
-        btn.disabled = members.length < 2;
+        btn.hidden = members.length < 2;
+        btn.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
         btn.onclick = () => this.step(i ? 1 : -1);
       });
       this.paint();
@@ -195,6 +224,7 @@ class LabCatalogue extends HTMLElement {
   disconnectedCallback(){
     clearTimeout(this.timer);
     this.observer.disconnect();
+    this.sizes?.disconnect();
     this.visible=false;
     document.removeEventListener('lab-content',this.refresh);
   }
